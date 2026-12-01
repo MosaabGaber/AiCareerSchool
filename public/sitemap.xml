@@ -145,8 +145,14 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://www.aicareerschool.com/guides/one-person-marketing-team</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://www.aicareerschool.com/guides</loc>
-    <lastmod>2026-11-28</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>

@@ -1,8 +1,60 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { allGuides, getGuideBySlug } from '../../../src/data/leadMagnets';
+import {
+  allGuides,
+  getGuideBySlug,
+  getGuidePublishedAt,
+  type Guide,
+} from '../../../src/data/leadMagnets';
 import { LeadMagnetPageClient } from '../../../src/components/LeadMagnetPageClient';
 import { CourseTeaserPageClient } from '../../../src/components/CourseTeaserPageClient';
+import { ArticleGuidePageClient } from '../../../src/components/ArticleGuidePageClient';
+
+const SITE_URL = 'https://www.aicareerschool.com';
+
+function GuideJsonLd({ guide }: { guide: Guide }) {
+  const url = `${SITE_URL}/guides/${guide.slug}`;
+  const publishedAt = getGuidePublishedAt(guide);
+  const article = {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: guide.title,
+    description: guide.seoDescription,
+    inLanguage: 'ar',
+    url,
+    mainEntityOfPage: { '@type': 'WebPage', '@id': url },
+    image: `${SITE_URL}/og-image.png`,
+    ...(publishedAt ? { datePublished: publishedAt, dateModified: publishedAt } : {}),
+    author: { '@type': 'Organization', name: 'AI Career School', url: SITE_URL },
+    publisher: {
+      '@type': 'Organization',
+      name: 'AI Career School',
+      url: SITE_URL,
+      logo: { '@type': 'ImageObject', url: `${SITE_URL}/og-image.png` },
+    },
+  };
+  const breadcrumb = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'الرئيسية', item: SITE_URL },
+      { '@type': 'ListItem', position: 2, name: 'الجايدز المجانية', item: `${SITE_URL}/guides` },
+      { '@type': 'ListItem', position: 3, name: guide.title, item: url },
+    ],
+  };
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(article) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }}
+      />
+    </>
+  );
+}
 
 interface GuidePageProps {
   params: Promise<{
@@ -70,9 +122,16 @@ export default async function GuidePage({ params }: GuidePageProps) {
     notFound();
   }
 
-  if (guide.type === 'course-teaser') {
-    return <CourseTeaserPageClient guide={guide} />;
-  }
-
-  return <LeadMagnetPageClient guide={guide} />;
+  return (
+    <>
+      <GuideJsonLd guide={guide} />
+      {guide.type === 'course-teaser' ? (
+        <CourseTeaserPageClient guide={guide} />
+      ) : guide.type === 'article' ? (
+        <ArticleGuidePageClient guide={guide} />
+      ) : (
+        <LeadMagnetPageClient guide={guide} />
+      )}
+    </>
+  );
 }

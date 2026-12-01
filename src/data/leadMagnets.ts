@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { onePersonMarketingTeam } from './guides/onePersonMarketingTeam';
 
 export interface LeadMagnetStep1 {
   heading: string;
@@ -174,7 +175,73 @@ export interface CourseTeaserGuide {
   footerLinkHref: string;
 }
 
-export type Guide = LeadMagnetGuide | CourseTeaserGuide;
+/**
+ * Article blocks. Text fields support inline `**bold**` and `` `code` ``.
+ */
+export type ArticleBlock =
+  | { kind: 'p'; text: string; large?: boolean }
+  | { kind: 'h3'; text: string }
+  | { kind: 'ul' | 'ol'; items: ArticleListItem[] }
+  /** LTR monospace box with a copy button. */
+  | { kind: 'code'; text: string }
+  /** Quoted prompt to Claude: highlighted box with a copy button. */
+  | { kind: 'prompt'; text: string }
+  | { kind: 'table'; head: string[]; rows: string[][] }
+  /** Green tip box (💡). */
+  | { kind: 'tip'; text: string }
+  /** Yellow notice box (⚠️). */
+  | { kind: 'warning'; text: string }
+  /** Vertical flow of cards with arrows; the last card loops back. */
+  | { kind: 'loop'; steps: string[] };
+
+export interface ArticleListItem {
+  text: string;
+  blocks?: ArticleBlock[];
+}
+
+export type ArticleItem =
+  | { kind: 'section'; heading: string; blocks: ArticleBlock[] }
+  | {
+      kind: 'cta';
+      /** Sent with the click event so we know which card was clicked. */
+      location: string;
+      courseName: string;
+      heading: string;
+      lines: string[];
+      linkLine?: string;
+      href: string;
+      buttonLabel: string;
+    };
+
+/** Open (ungated) long-form guide with sections and course CTA cards. */
+export interface ArticleGuide {
+  type: 'article';
+  slug: string;
+  tags: string[];
+  badgeLabel: string;
+  title: string;
+  /** Shown after the title on the page only. */
+  titleEmoji?: string;
+  /** Card description on /guides. */
+  subtitle: string;
+  seoTitle: string;
+  seoDescription: string;
+  publishedAt: string;
+  intro: ArticleBlock[];
+  items: ArticleItem[];
+}
+
+export type Guide = LeadMagnetGuide | CourseTeaserGuide | ArticleGuide;
+
+/** First-publish dates (YYYY-MM-DD) for Article JSON-LD. */
+export const GUIDE_PUBLISHED_AT: Record<string, string> = {
+  'clothing-rail': '2026-11-26',
+  'video-editing-styles': '2026-11-26',
+  'live-try-on': '2026-11-28',
+  'ai-video-editor': '2026-11-28',
+};
+
+const ARTICLE_GUIDES: ArticleGuide[] = [onePersonMarketingTeam];
 
 type PromptUnlockConfig = Omit<LeadMagnetPromptUnlock, 'promptText'> & {
   promptFile: string;
@@ -621,7 +688,15 @@ export const leadMagnets: LeadMagnetGuide[] = LEAD_MAGNET_CONFIGS.map(
 );
 
 /** Every page under /guides, newest first. */
-export const allGuides: Guide[] = [...COURSE_TEASERS, ...leadMagnets.slice().reverse()];
+export const allGuides: Guide[] = [
+  ...ARTICLE_GUIDES,
+  ...COURSE_TEASERS,
+  ...leadMagnets.slice().reverse(),
+];
+
+export function getGuidePublishedAt(guide: Guide): string | undefined {
+  return guide.type === 'article' ? guide.publishedAt : GUIDE_PUBLISHED_AT[guide.slug];
+}
 
 export function getLeadMagnetBySlug(slug: string): LeadMagnetGuide | undefined {
   return leadMagnets.find((guide) => guide.slug === slug);
