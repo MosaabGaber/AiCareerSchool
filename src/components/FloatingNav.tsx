@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { useRouter, usePathname } from 'next/navigation';
 import { motion } from 'framer-motion';
+import { trackAiAgentsInitiateCheckout } from '../data/aiAgentsCourse';
 
 export function FloatingNav() {
   const router = useRouter();
@@ -10,8 +11,13 @@ export function FloatingNav() {
 
   const isLight = pathname === '/real-estate' || pathname === '/web-creation';
 
+  const isAiAgents = pathname === '/ai-agents';
+
   const handleJoinNow = () => {
-    if (pathname === '/web-creation') {
+    if (isAiAgents) {
+      trackAiAgentsInitiateCheckout();
+      window.location.href = '/ai-agents-checkout';
+    } else if (pathname === '/web-creation') {
       window.location.href = '/web-creation-checkout';
     } else if (pathname === '/real-estate') {
       window.location.href = '/real-estate-checkout';
@@ -61,9 +67,9 @@ export function FloatingNav() {
                 <span className={`font-bold mx-1 ${isLight ? 'text-[#00944d]' : 'text-blue-400'}`}>1,200+</span>
                 <span className={`mx-1 ${isLight ? 'text-gray-600' : 'text-white/70'}`}>{pathname === '/real-estate' ? 'AGENTS' : 'students'}</span>
                 <span className={`mx-3 ${isLight ? 'text-gray-300' : 'text-white/30'}`}>•</span>
-                <span className={`mx-3 ${isLight ? 'text-[#00944d]' : 'text-neongreen'}`}>{pathname === '/real-estate' ? 'اهم أداة للسمسار في 2026' : pathname === '/web-creation' ? 'ابني وبيع المواقع في 2026' : 'اهم مهارة في 2026'}</span>
+                <span className={`mx-3 ${isLight ? 'text-[#00944d]' : 'text-neongreen'}`}>{pathname === '/real-estate' ? 'اهم أداة للسمسار في 2026' : pathname === '/web-creation' ? 'ابني وبيع المواقع في 2026' : isAiAgents ? 'AI Agents شغالة 24 ساعة' : 'اهم مهارة في 2026'}</span>
                 <span className={`mx-3 ${isLight ? 'text-gray-300' : 'text-white/30'}`}>•</span>
-                <span className={`mx-3 ${isLight ? 'text-gray-600' : 'text-white/70'}`}>ENROLLMENT NOW OPEN</span>
+                <span className={`mx-3 ${isLight ? 'text-gray-600' : 'text-white/70'}`}>{isAiAgents ? 'LIVE COURSE — LIMITED SEATS' : 'ENROLLMENT NOW OPEN'}</span>
                 <span className={`mx-3 ${isLight ? 'text-gray-300' : 'text-white/30'}`}>•</span>
                 <span className={`font-bold mx-1 ${isLight ? 'text-[#00944d]' : 'text-blue-400'}`}>{pathname === '/real-estate' ? 'اكثر من 1,200 سمسار' : 'اكثر من 1,200 طالب'}</span>
                 <span className={`mx-3 ${isLight ? 'text-gray-300' : 'text-white/30'}`}>•</span>
@@ -81,7 +87,7 @@ export function FloatingNav() {
               : 'bg-blue-500 hover:bg-blue-400 shadow-[0_0_20px_rgba(59,130,246,0.5)] hover:shadow-[0_0_28px_rgba(59,130,246,0.7)]'
           }`}
         >
-          {pathname === '/v2' || pathname === '/ai-content' || pathname === '/real-estate' || pathname === '/web-creation' ? 'إشترك الآن' : 'JOIN NOW'}
+          {isAiAgents ? 'احجز مكانك' : pathname === '/v2' || pathname === '/ai-content' || pathname === '/real-estate' || pathname === '/web-creation' ? 'إشترك الآن' : 'JOIN NOW'}
         </button>
       </nav>
     </div>

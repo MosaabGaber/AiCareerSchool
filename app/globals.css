@@ -177,3 +177,23 @@
     animation: none !important;
   }
 }
+/* ==========================================================================
+   /ai-agents — breathing neon dot grid
+   ========================================================================== */
+.ai-dot-grid {
+  background-image: radial-gradient(rgba(148, 233, 255, 0.16) 1px, transparent 1.2px);
+  background-size: 26px 26px;
+  -webkit-mask-image: linear-gradient(to bottom, black, black 85%, transparent);
+  mask-image: linear-gradient(to bottom, black, black 85%, transparent);
+  animation: ai-dot-breathe 9s ease-in-out infinite;
+  will-change: opacity;
+}
+
+@keyframes ai-dot-breathe {
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 0.9; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ai-dot-grid { animation: none; opacity: 0.6; }
+}

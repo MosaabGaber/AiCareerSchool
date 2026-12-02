@@ -27,7 +27,10 @@ export function Footer() {
           <a href="https://www.tiktok.com/@ai.career.school" target="_blank" rel="noopener noreferrer" className="text-white/60 hover:text-white transition-all duration-200 hover:scale-110" aria-label="TikTok">
             <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.18 8.18 0 0 0 4.78 1.52V6.75a4.85 4.85 0 0 1-1.01-.06z" /></svg>
           </a>
-          <Link href="/guides" className="ml-4 px-5 py-1.5 rounded-full border border-white/30 bg-white/5 text-white hover:bg-white/10 transition-all duration-300 text-sm font-medium tracking-wide flex items-center justify-center">
+          <Link href="/ai-agents" className="ml-4 px-5 py-1.5 rounded-full border border-cyan-400/50 bg-cyan-400/5 text-cyan-100 hover:bg-cyan-400/10 transition-all duration-300 text-sm font-medium tracking-wide flex items-center justify-center">
+            AI Agents
+          </Link>
+          <Link href="/guides" className="ml-2 px-5 py-1.5 rounded-full border border-white/30 bg-white/5 text-white hover:bg-white/10 transition-all duration-300 text-sm font-medium tracking-wide flex items-center justify-center">
             Free Guides
           </Link>
           <Link href="/checkout" className="ml-2 px-5 py-1.5 rounded-full border border-white/30 bg-white/5 text-white hover:bg-white/10 transition-all duration-300 text-sm font-medium tracking-wide flex items-center justify-center">
