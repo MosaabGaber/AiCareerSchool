@@ -205,6 +205,8 @@ export type ArticleItem =
       kind: 'cta';
       /** Sent with the click event so we know which card was clicked. */
       location: string;
+      /** Course identifier sent with the click event, e.g. "ai-agents". */
+      courseId?: string;
       courseName: string;
       heading: string;
       lines: string[];

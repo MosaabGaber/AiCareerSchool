@@ -169,13 +169,14 @@ export const onePersonMarketingTeam: ArticleGuide = {
     {
       kind: 'cta',
       location: 'after_module_2',
-      courseName: 'AI Content Course',
-      heading: '🎓 عايز تتعلم تعمل الصور والفيديوهات دي بنفسك؟',
+      courseId: 'ai-agents',
+      courseName: 'AI Agents & Automations Course',
+      heading: '🤖 عايز تتعلم تبني Agents زي دي بنفسك؟',
       lines: [
-        'في **كورس صناعة المحتوى بالذكاء الاصطناعي** من AI Career School، هتتعلم بالعربي ومن الصفر إزاي تعمل صور وفيديوهات وإعلانات احترافية بالـ AI لأي براند، وتكتب المحتوى بـ Claude، وتبيع الخدمة دي لعملاء.',
+        'في **كورس الـ AI Agents والـ Automations** من AI Career School، هتتعلم تبني Agents و Automations تشتغل بدالك 24 ساعة: تعمل المحتوى، وترد على العملاء، وتتابع الليدز، وإنت بتركز في البيزنس.',
       ],
-      linkLine: '🔗 **aicareerschool.com/ai-content**',
-      href: '/ai-content',
+      linkLine: '🔗 **aicareerschool.com/ai-agents**',
+      href: '/ai-agents',
       buttonLabel: 'شوف الكورس',
     },
     {
@@ -284,16 +285,15 @@ export const onePersonMarketingTeam: ArticleGuide = {
     },
     {
       kind: 'cta',
-      location: 'after_loop_section',
-      courseName: 'Mentorship',
-      heading: '🚀 عايز حد يبنيه معاك خطوة بخطوة؟',
+      location: 'end_of_guide',
+      courseId: 'ai-agents',
+      courseName: 'AI Agents & Automations Course',
+      heading: '🚀 عايز تبني السيستم ده خطوة بخطوة معانا؟',
       lines: [
-        'في **الـ Mentorship الفردي** من AI Career School، هنعلمك تستخدم Claude وClaude Code وأدوات AI تانية عشان تدخل الذكاء الاصطناعي في شغلك وتبني سيستمات زي دي لبيزنسك.',
-        '📅 سيشنين في الأسبوع لمدة شهر، 1 على 1',
+        '**كورس الـ AI Agents والـ Automations** لايف أونلاين: سيشن كل أسبوع لمدة شهر، كل سيشن ساعتين، في جروبات صغيرة عشان كل واحد ياخد الاهتمام اللي محتاجه. هتطلع من كل سيشن بـ Agent أو Automation شغالة لبيزنسك.',
       ],
-      linkLine: '🔗 **aicareerschool.com**',
-      // No mentorship page yet: send to the homepage.
-      href: '/',
+      linkLine: '🔗 **aicareerschool.com/ai-agents**',
+      href: '/ai-agents',
       buttonLabel: 'احجز مكانك',
     },
     {

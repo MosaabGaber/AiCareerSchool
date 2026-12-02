@@ -134,19 +134,22 @@ export function ArticleGuidePageClient({ guide }: ArticleGuidePageClientProps) {
         {
           currency: 'EGP',
           content_name: item.courseName,
+          ...(item.courseId && { course: item.courseId, content_ids: [item.courseId] }),
           guide_slug: guide.slug,
           cta_location: item.location,
         },
         { eventID: makeEventId() }
       );
       (window as any).ttq?.track('InitiateCheckout', {
-        content_id: guide.slug,
+        content_id: item.courseId ?? guide.slug,
         content_name: item.courseName,
         currency: 'EGP',
+        ...(item.courseId && { course: item.courseId, cta_location: item.location }),
       });
       (window as any).gtag?.('event', 'begin_checkout', {
         guide_slug: guide.slug,
         course_name: item.courseName,
+        ...(item.courseId && { course: item.courseId }),
         cta_location: item.location,
         currency: 'EGP',
       });
