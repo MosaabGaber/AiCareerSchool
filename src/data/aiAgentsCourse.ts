@@ -11,8 +11,6 @@ export const AI_AGENTS_COURSE = {
   oldPriceStr: '7,500',
   pagePath: '/ai-agents',
   checkoutPath: '/ai-agents-checkout',
-  // TODO: set the real first-session date before launch
-  startDate: '[START DATE]',
 } as const;
 
 export const AI_AGENTS_FAQ = [

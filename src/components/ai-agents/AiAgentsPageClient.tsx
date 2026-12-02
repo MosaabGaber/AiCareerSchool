@@ -628,9 +628,6 @@ function Format() {
           </motion.div>
         ))}
       </div>
-      <p className="mt-10 text-center text-lg font-semibold text-white/80">
-        📅 أول سيشن: <span className="text-cyan-300">{C.startDate}</span>
-      </p>
     </section>
   );
 }
