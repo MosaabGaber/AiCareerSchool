@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { onePersonMarketingTeam } from './guides/onePersonMarketingTeam';
+import { geoAudit } from './guides/geoAudit';
 
 export interface LeadMagnetStep1 {
   heading: string;
@@ -231,6 +232,8 @@ export interface ArticleGuide {
   publishedAt: string;
   intro: ArticleBlock[];
   items: ArticleItem[];
+  /** Small grey credit line at the end, with an external link. */
+  credit?: { text: string; linkText: string; href: string };
 }
 
 export type Guide = LeadMagnetGuide | CourseTeaserGuide | ArticleGuide;
@@ -243,7 +246,7 @@ export const GUIDE_PUBLISHED_AT: Record<string, string> = {
   'ai-video-editor': '2026-11-28',
 };
 
-const ARTICLE_GUIDES: ArticleGuide[] = [onePersonMarketingTeam];
+const ARTICLE_GUIDES: ArticleGuide[] = [geoAudit, onePersonMarketingTeam];
 
 type PromptUnlockConfig = Omit<LeadMagnetPromptUnlock, 'promptText'> & {
   promptFile: string;

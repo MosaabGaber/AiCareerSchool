@@ -449,6 +449,21 @@ export function ArticleGuidePageClient({ guide }: ArticleGuidePageClientProps) {
 
           {guide.items.map(renderItem)}
 
+          {guide.credit && (
+            <p className="text-center text-xs sm:text-sm text-[#777777] leading-relaxed">
+              {guide.credit.text}
+              <a
+                href={guide.credit.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                dir="ltr"
+                className="underline underline-offset-2 hover:text-[#111111]"
+              >
+                {guide.credit.linkText}
+              </a>
+            </p>
+          )}
+
           <p className="text-center">
             <Link
               href="/guides"
