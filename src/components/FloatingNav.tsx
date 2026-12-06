@@ -4,17 +4,25 @@ import Link from 'next/link';
 import { useRouter, usePathname } from 'next/navigation';
 import { motion } from 'framer-motion';
 import { trackAiAgentsInitiateCheckout } from '../data/aiAgentsCourse';
+import { claudeCheckoutHref, trackClaudeInitiateCheckout } from '../data/claudeCourse';
 
 export function FloatingNav() {
   const router = useRouter();
   const pathname = usePathname();
 
-  const isLight = pathname === '/real-estate' || pathname === '/web-creation';
+  const isClaude = pathname === '/claude-course';
+  const isLight = pathname === '/real-estate' || pathname === '/web-creation' || isClaude;
 
   const isAiAgents = pathname === '/ai-agents';
+  // accent for light pages: warm terracotta on /claude-course, green elsewhere
+  const lightAccent = isClaude ? 'text-[#C2603F]' : 'text-[#00944d]';
 
   const handleJoinNow = () => {
-    if (isAiAgents) {
+    if (isClaude) {
+      // the checkout switches to 1-on-1 by itself if the group is full
+      trackClaudeInitiateCheckout('group');
+      window.location.href = claudeCheckoutHref('group');
+    } else if (isAiAgents) {
       trackAiAgentsInitiateCheckout();
       window.location.href = '/ai-agents-checkout';
     } else if (pathname === '/web-creation') {
@@ -64,14 +72,14 @@ export function FloatingNav() {
             {[...Array(2)].map((_, i) => (
               <div key={i} className="flex">
                 <span className={`mx-3 ${isLight ? 'text-gray-600' : 'text-white/70'}`}>Join</span>
-                <span className={`font-bold mx-1 ${isLight ? 'text-[#00944d]' : 'text-blue-400'}`}>1,200+</span>
+                <span className={`font-bold mx-1 ${isLight ? lightAccent : 'text-blue-400'}`}>1,200+</span>
                 <span className={`mx-1 ${isLight ? 'text-gray-600' : 'text-white/70'}`}>{pathname === '/real-estate' ? 'AGENTS' : 'students'}</span>
                 <span className={`mx-3 ${isLight ? 'text-gray-300' : 'text-white/30'}`}>•</span>
-                <span className={`mx-3 ${isLight ? 'text-[#00944d]' : 'text-neongreen'}`}>{pathname === '/real-estate' ? 'اهم أداة للسمسار في 2026' : pathname === '/web-creation' ? 'ابني وبيع المواقع في 2026' : isAiAgents ? 'AI Agents شغالة 24 ساعة' : 'اهم مهارة في 2026'}</span>
+                <span className={`mx-3 ${isLight ? lightAccent : 'text-neongreen'}`}>{pathname === '/real-estate' ? 'اهم أداة للسمسار في 2026' : pathname === '/web-creation' ? 'ابني وبيع المواقع في 2026' : isAiAgents ? 'AI Agents شغالة 24 ساعة' : isClaude ? 'Claude من الصفر للاحتراف' : 'اهم مهارة في 2026'}</span>
                 <span className={`mx-3 ${isLight ? 'text-gray-300' : 'text-white/30'}`}>•</span>
-                <span className={`mx-3 ${isLight ? 'text-gray-600' : 'text-white/70'}`}>{isAiAgents ? 'LIVE COURSE — LIMITED SEATS' : 'ENROLLMENT NOW OPEN'}</span>
+                <span className={`mx-3 ${isLight ? 'text-gray-600' : 'text-white/70'}`}>{isAiAgents || isClaude ? 'LIVE COURSE — LIMITED SEATS' : 'ENROLLMENT NOW OPEN'}</span>
                 <span className={`mx-3 ${isLight ? 'text-gray-300' : 'text-white/30'}`}>•</span>
-                <span className={`font-bold mx-1 ${isLight ? 'text-[#00944d]' : 'text-blue-400'}`}>{pathname === '/real-estate' ? 'اكثر من 1,200 سمسار' : 'اكثر من 1,200 طالب'}</span>
+                <span className={`font-bold mx-1 ${isLight ? lightAccent : 'text-blue-400'}`}>{pathname === '/real-estate' ? 'اكثر من 1,200 سمسار' : 'اكثر من 1,200 طالب'}</span>
                 <span className={`mx-3 ${isLight ? 'text-gray-300' : 'text-white/30'}`}>•</span>
               </div>
             ))}
@@ -82,12 +90,14 @@ export function FloatingNav() {
         <button
           onClick={handleJoinNow}
           className={`shrink-0 text-white font-bold px-6 py-2.5 rounded-full text-sm tracking-widest uppercase transition-all duration-200 active:scale-95 font-inter ${
-            isLight
+            isClaude
+              ? 'bg-[#D97757] hover:bg-[#C2603F] shadow-[0_6px_18px_-6px_rgba(217,119,87,0.7)]'
+              : isLight
               ? 'bg-[#00944d] hover:bg-[#007a3e] shadow-[0_0_20px_rgba(0,148,77,0.3)] hover:shadow-[0_0_28px_rgba(0,148,77,0.5)]'
               : 'bg-blue-500 hover:bg-blue-400 shadow-[0_0_20px_rgba(59,130,246,0.5)] hover:shadow-[0_0_28px_rgba(59,130,246,0.7)]'
           }`}
         >
-          {isAiAgents ? 'احجز مكانك' : pathname === '/v2' || pathname === '/ai-content' || pathname === '/real-estate' || pathname === '/web-creation' ? 'إشترك الآن' : 'JOIN NOW'}
+          {isAiAgents || isClaude ? 'احجز مكانك' : pathname === '/v2' || pathname === '/ai-content' || pathname === '/real-estate' || pathname === '/web-creation' ? 'إشترك الآن' : 'JOIN NOW'}
         </button>
       </nav>
     </div>

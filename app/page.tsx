@@ -9,6 +9,24 @@ import { getAutoResetCountdown } from '../src/utils/countdown';
 
 const COURSES = [
   {
+    id: 6,
+    title: 'كورس Claude من الصفر للاحتراف — لايف',
+    subtitle: 'مواقع، فيديوهات و Agents بـ Claude من غير كود',
+    description: 'من أول المحادثة لحد ما تعمل مواقع وتعدّل فيديوهات وتبني Agents، كله بـ Claude ومن غير ما تكتب كود. لايف أونلاين، يبدأ 20 ديسمبر.',
+    price: 1200,
+    priceStr: '1,200 EGP',
+    status: 'available',
+    link: '/claude-course',
+    categories: ['أتمتة', 'Web Development', 'Marketing'],
+    level: 'مبتدئ',
+    badge: '🔴 لايف',
+    badgeColor: 'bg-red-500',
+    thumbnailText: 'Claude from Zero to Pro',
+    date: '2026-12-06',
+    rating: 5,
+    sales: 0
+  },
+  {
     id: 1,
     title: 'صناعة المحتوى بالذكاء الاصطناعي',
     subtitle: 'صور، فيديوهات، إعلانات، UGC، براندينج',

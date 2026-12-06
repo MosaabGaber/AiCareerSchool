@@ -37,6 +37,10 @@ export interface ManualPaymentCheckoutProps {
   backHref: string;
   /** Pre-filled WhatsApp message on the success screen */
   whatsappText: string;
+  /** Optional plan id (e.g. 'group' / 'private') added to the tracking events */
+  plan?: string;
+  /** Optional content shown at the top of the page, e.g. a plan switcher */
+  headerSlot?: React.ReactNode;
 }
 
 type Method = 'instapay' | 'vodafone';
@@ -54,6 +58,8 @@ export function ManualPaymentCheckout({
   oldPrice,
   backHref,
   whatsappText,
+  plan,
+  headerSlot,
 }: ManualPaymentCheckoutProps) {
   const router = useRouter();
   const formRef = useRef<HTMLFormElement>(null);
@@ -68,6 +74,7 @@ export function ManualPaymentCheckout({
   const [uploadError, setUploadError] = useState('');
 
   const priceStr = fmt(price);
+  const planParams = plan ? { plan } : {};
   const oldPriceStr = oldPrice ? fmt(oldPrice) : null;
 
   const identify = () => {
@@ -112,7 +119,7 @@ export function ManualPaymentCheckout({
       (window as any).fbq?.(
         'track',
         'Lead',
-        { value: price, currency: 'EGP', content_name: courseNameEn, content_ids: [courseId] },
+        { value: price, currency: 'EGP', content_name: courseNameEn, content_ids: [courseId], ...planParams },
         { eventID: makeEventId() }
       );
       (window as any).ttq?.track('SubmitForm', {
@@ -121,12 +128,14 @@ export function ManualPaymentCheckout({
         content_id: courseId,
         content_type: 'product',
         content_name: courseNameEn,
+        ...planParams,
       });
       (window as any).gtag?.('event', 'generate_lead', {
         value: price,
         currency: 'EGP',
         course_id: courseId,
         payment_method: paymentMethod,
+        ...planParams,
       });
     } catch (err) {
       console.error('Tracking error:', err);
@@ -178,8 +187,8 @@ export function ManualPaymentCheckout({
   }, []);
 
   const onInstapayLinkClick = () => {
-    (window as any).fbq?.('track', 'AddToCart', { value: price, currency: 'EGP', content_name: courseNameEn }, { eventID: makeEventId() });
-    (window as any).ttq?.track('AddToCart', { value: price, currency: 'EGP', content_id: courseId, content_type: 'product' });
+    (window as any).fbq?.('track', 'AddToCart', { value: price, currency: 'EGP', content_name: courseNameEn, ...planParams }, { eventID: makeEventId() });
+    (window as any).ttq?.track('AddToCart', { value: price, currency: 'EGP', content_id: courseId, content_type: 'product', ...planParams });
   };
 
   const instructions = (method: Method) => (
@@ -321,6 +330,8 @@ export function ManualPaymentCheckout({
             <span className="text-black font-bold text-lg">EGP {priceStr}</span>
           </div>
         </div>
+
+        {headerSlot}
 
         <div className="text-center mb-8">
           <h1 className="text-3xl md:text-4xl font-outfit font-bold text-black mb-4" dir="rtl">
