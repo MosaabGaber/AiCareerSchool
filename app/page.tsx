@@ -98,6 +98,8 @@ const COURSES = [
     level: 'كل المستويات',
     badge: '🔴 لايف',
     badgeColor: 'bg-red-500',
+    thumbnail: '/agent.webp',
+    thumbnailAlt: 'كورس الـ AI Agents والـ Automations',
     thumbnailText: 'AI Agents & Automations',
     date: '2026-12-02',
     rating: 5,

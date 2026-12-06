@@ -6,6 +6,8 @@ const TITLE = 'كورس AI Agents و Automations لايف | AI Career School';
 const DESCRIPTION =
   'اتعلم تبني AI Agents و Automations تشتغل بدالك 24 ساعة: الرد على العملاء، متابعة الليدز، المحتوى والتقارير. كورس لايف أونلاين بالعربي، سيشن كل أسبوع لمدة شهر، من غير برمجة. 5,000 جنيه بدل 7,500.';
 const URL = 'https://www.aicareerschool.com/ai-agents';
+const IMAGE = 'https://www.aicareerschool.com/agent.jpg';
+const IMAGE_ALT = 'كورس الـ AI Agents والـ Automations';
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -18,7 +20,7 @@ export const metadata: Metadata = {
     description: DESCRIPTION,
     url: URL,
     siteName: 'AI Career School',
-    images: [{ url: 'https://www.aicareerschool.com/og-image.png', width: 1200, height: 630 }],
+    images: [{ url: IMAGE, width: 2752, height: 1536, alt: IMAGE_ALT }],
     locale: 'ar_EG',
     type: 'website',
   },
@@ -26,7 +28,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: TITLE,
     description: DESCRIPTION,
-    images: ['https://www.aicareerschool.com/og-image.png'],
+    images: [{ url: IMAGE, alt: IMAGE_ALT }],
   },
 };
 
@@ -36,6 +38,7 @@ const courseSchema = {
   name: C.name,
   description: DESCRIPTION,
   url: URL,
+  image: IMAGE,
   inLanguage: 'ar',
   educationalLevel: 'Beginner',
   provider: {
