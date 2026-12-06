@@ -157,6 +157,9 @@ export function LeadMagnetPageClient({ guide }: LeadMagnetPageClientProps) {
     if (isGated) return;
     const link = (e.target as HTMLElement).closest('a');
     if (!link || link.getAttribute('href') !== guide.ctaHref) return;
+    // Guides with a courseId also send the course and where the click came from.
+    const courseId = guide.courseId;
+    const location = link.getAttribute('data-cta-location') ?? undefined;
     try {
       (window as any).fbq?.(
         'track',
@@ -165,16 +168,19 @@ export function LeadMagnetPageClient({ guide }: LeadMagnetPageClientProps) {
           currency: 'EGP',
           content_name: guide.courseName ?? guide.ctaHref,
           guide_slug: guide.slug,
+          ...(courseId && { course: courseId, content_ids: [courseId], cta_location: location }),
         },
         { eventID: makeEventId() }
       );
       (window as any).ttq?.track('InitiateCheckout', {
-        content_id: guide.slug,
+        content_id: courseId ?? guide.slug,
         currency: 'EGP',
+        ...(courseId && { course: courseId, cta_location: location }),
       });
       (window as any).gtag?.('event', 'begin_checkout', {
         guide_slug: guide.slug,
         currency: 'EGP',
+        ...(courseId && { course: courseId, cta_location: location }),
       });
     } catch (err) {
       console.error('Tracking error:', err);
@@ -420,6 +426,7 @@ export function LeadMagnetPageClient({ guide }: LeadMagnetPageClientProps) {
             </p>
             <Link
               href={block.href}
+              data-cta-location={block.location}
               className="inline-flex items-center gap-1.5 text-sm sm:text-base font-bold text-[#067A4E] underline underline-offset-4 decoration-2 hover:text-[#04593A] transition-colors"
             >
               <span>{block.linkText}</span>
@@ -687,6 +694,7 @@ export function LeadMagnetPageClient({ guide }: LeadMagnetPageClientProps) {
                 {guide.subtitleCourseLine.before}
                 <Link
                   href={guide.subtitleCourseLine.href}
+                  data-cta-location="subtitle"
                   className="font-bold text-[#067A4E] underline underline-offset-4 decoration-2 hover:text-[#04593A] transition-colors"
                 >
                   {guide.subtitleCourseLine.linkText}
@@ -994,12 +1002,38 @@ export function LeadMagnetPageClient({ guide }: LeadMagnetPageClientProps) {
               <h3 className="text-xl sm:text-2xl font-outfit font-bold text-[#111111] leading-snug">
                 {guide.ctaHeading}
               </h3>
-              <p className="text-[#111111] text-sm sm:text-base leading-relaxed">
-                {guide.ctaBody}
-              </p>
+              {guide.ctaBodyRich ? (
+                <div className="space-y-1.5 text-[#111111] text-sm sm:text-base leading-relaxed">
+                  <p>
+                    {guide.ctaBodyRich.before}
+                    <strong className="font-bold">{guide.ctaBodyRich.bold}</strong>
+                    {guide.ctaBodyRich.after}
+                  </p>
+                  {guide.ctaBodyRich.lines?.map((line) => (
+                    <p key={line}>{line}</p>
+                  ))}
+                  {guide.ctaBodyRich.linkLine && (
+                    <p>
+                      <Link
+                        href={guide.ctaHref}
+                        data-cta-location="end_of_guide_link"
+                        className="font-bold text-[#067A4E] underline underline-offset-4 decoration-2 hover:text-[#04593A] transition-colors"
+                        dir="ltr"
+                      >
+                        {guide.ctaBodyRich.linkLine}
+                      </Link>
+                    </p>
+                  )}
+                </div>
+              ) : (
+                <p className="text-[#111111] text-sm sm:text-base leading-relaxed">
+                  {guide.ctaBody}
+                </p>
+              )}
               <div className="pt-1">
                 <Link
                   href={guide.ctaHref}
+                  data-cta-location="end_of_guide"
                   className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-outfit font-bold text-sm sm:text-base transition-all shadow-sm hover:shadow-md"
                 >
                   <span>{guide.ctaButtonLabel}</span>

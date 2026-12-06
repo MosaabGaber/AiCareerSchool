@@ -83,7 +83,14 @@ export type GuideBlock =
   /** Titled prompt box with a copy button. `text` is copied exactly. */
   | { kind: 'prompt'; title: string; text: string; copyLabel: string }
   /** Small highlighted box with a course link. */
-  | { kind: 'callout'; text: string; linkText: string; href: string }
+  | {
+      kind: 'callout';
+      text: string;
+      linkText: string;
+      href: string;
+      /** cta_location sent with the click (guides with courseId). */
+      location?: string;
+    }
   | { kind: 'toolsTable'; columns: [string, string, string]; rows: GuideToolRow[] }
   | { kind: 'note'; text: string };
 
@@ -144,6 +151,17 @@ export interface LeadMagnetGuide {
   ctaProminent?: boolean;
   /** content_name for InitiateCheckout on open (gated: false) guides. */
   courseName?: string;
+  /** Course id sent as `course` (with cta_location) on course-link clicks. */
+  courseId?: string;
+  /** Optional rich CTA body: text with a bold course name, plus extra lines. */
+  ctaBodyRich?: {
+    before: string;
+    bold: string;
+    after: string;
+    lines?: string[];
+    /** Optional last line shown as a link to ctaHref. */
+    linkLine?: string;
+  };
 }
 
 export interface CourseTeaserPart {
@@ -392,15 +410,16 @@ const LEAD_MAGNET_CONFIGS: LeadMagnetConfig[] = [
     slug: 'ai-video-editor',
     tags: ['مونتاج'],
     gated: false,
-    courseName: 'AI Content Course',
+    courseName: 'Claude Course',
+    courseId: 'claude-course',
     badgeLabel: 'جايد مجاني من AI Career School',
     title: 'اعمل المونتير بتاعك بالذكاء الاصطناعي 🎬',
     subtitle:
       'تقدر تبني مونتير AI خاص بيك بـ Claude Code و5 أدوات مجانية، والجايد ده فيه كل اللي محتاجه: 4 خطوات، و3 برومبتات جاهزة للنسخ، ولينكات كل أداة.',
     subtitleCourseLine: {
       before: 'وده جزء صغير من اللي بنعلمه في ',
-      linkText: 'كورس صناعة المحتوى بالذكاء الاصطناعي',
-      href: '/ai-content',
+      linkText: 'كورس Claude',
+      href: '/claude-course',
     },
     seoTitle:
       'اعمل مونتير AI ببلاش بـ Claude Code و5 أدوات مجانية | AI Career School',
@@ -527,9 +546,10 @@ const LEAD_MAGNET_CONFIGS: LeadMagnetConfig[] = [
             },
             {
               kind: 'callout',
-              text: '💡 في كورس صناعة المحتوى بنعلمك إزاي تبني ستايل خاص بيك وتعمل فيديوهات وإعلانات بالذكاء الاصطناعي للبراندات.',
+              text: '💡 في كورس Claude بنعلمك إزاي تبني ستايل خاص بيك وتعمل فيديوهات وإعلانات بالذكاء الاصطناعي للبراندات.',
               linkText: 'اعرف أكتر',
-              href: '/ai-content',
+              href: '/claude-course',
+              location: 'step_3'
             },
           ],
         },
@@ -567,9 +587,10 @@ const LEAD_MAGNET_CONFIGS: LeadMagnetConfig[] = [
             { kind: 'codeBox', text: 'Make the hook bigger.' },
             {
               kind: 'callout',
-              text: '🎥 الفيديو بقى جاهز… طب إزاي تبيع الشغل ده؟ في كورس صناعة المحتوى بالذكاء الاصطناعي بنعلمك تعمل فيديوهات وإعلانات للبراندات والعملاء وتسعّرها.',
+              text: '🎥 الفيديو بقى جاهز… طب إزاي تبيع الشغل ده؟ في كورس Claude بنعلمك تعمل فيديوهات وإعلانات للبراندات والعملاء وتسعّرها.',
               linkText: 'شوف الكورس',
-              href: '/ai-content',
+              href: '/claude-course',
+              location: 'step_4'
             },
           ],
         },
@@ -632,11 +653,18 @@ const LEAD_MAGNET_CONFIGS: LeadMagnetConfig[] = [
       'خلي الفيديوهات الخام في Raw Footage والجاهزة في Exports، عشان Claude يعرف يدوّر فين.',
       'تابعنا، لأننا هنوريك ستايل المونتاج بتاعنا قريب.',
     ],
-    ctaHeading: '🚀 عايز تتعلم تعمل فيديوهات وإعلانات بالذكاء الاصطناعي للبراندات والعملاء؟',
+    ctaHeading: '🎬 عايز تتعلم تعدّل فيديوهات بـ Claude وتعمل أكتر من كده؟',
     ctaBody:
-      'كورس صناعة المحتوى بالذكاء الاصطناعي بيمشي معاك بالعربي من الصفر لحد أول عميل: صور، فيديوهات، إعلانات، وإزاي تبيع شغلك.',
-    ctaButtonLabel: 'اشترك في الكورس',
-    ctaHref: '/ai-content',
+      'في كورس Claude من الصفر للاحتراف من AI Career School، هتتعلم تعدّل فيديوهات بـ Claude، وتعمل مواقع وأبلكيشنز، وتصمم، وتعمل إعلانات، كله من غير ما تكتب كود.',
+    ctaBodyRich: {
+      before: 'في ',
+      bold: 'كورس Claude من الصفر للاحتراف',
+      after: ' من AI Career School، هتتعلم تعدّل فيديوهات بـ Claude، وتعمل مواقع وأبلكيشنز، وتصمم، وتعمل إعلانات، كله من غير ما تكتب كود.',
+      lines: ['📅 لايف أونلاين — الجروب بيبدأ 20 ديسمبر'],
+      linkLine: '🔗 aicareerschool.com/claude-course',
+    },
+    ctaButtonLabel: 'احجز مكانك',
+    ctaHref: '/claude-course',
     ctaProminent: true,
   },
 ];
