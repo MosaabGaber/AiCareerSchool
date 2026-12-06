@@ -19,6 +19,8 @@ const DESCRIPTION =
   'اتعلم Claude من الصفر للاحتراف: من أول المحادثة لحد ما تعمل مواقع وتعدّل فيديوهات وتبني Agents، من غير ما تكتب كود. كورس لايف أونلاين بالعربي يبدأ 20 ديسمبر. جروب بـ 1,200 جنيه أو 1 على 1 بـ 5,000 جنيه.';
 const SITE = 'https://www.aicareerschool.com';
 const URL = `${SITE}${C.pagePath}`;
+const IMAGE = `${SITE}/claude.jpg`;
+const IMAGE_ALT = 'كورس Claude من الصفر للاحتراف';
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -31,7 +33,7 @@ export const metadata: Metadata = {
     description: DESCRIPTION,
     url: URL,
     siteName: 'AI Career School',
-    images: [{ url: `${SITE}/og-image.png`, width: 1200, height: 630 }],
+    images: [{ url: IMAGE, width: 2752, height: 1536, alt: IMAGE_ALT }],
     locale: 'ar_EG',
     type: 'website',
   },
@@ -39,7 +41,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: TITLE,
     description: DESCRIPTION,
-    images: [`${SITE}/og-image.png`],
+    images: [{ url: IMAGE, alt: IMAGE_ALT }],
   },
 };
 
@@ -51,6 +53,7 @@ const courseSchema = {
   name: 'كورس Claude من الصفر للاحتراف',
   description: DESCRIPTION,
   url: URL,
+  image: IMAGE,
   inLanguage: 'ar',
   educationalLevel: 'Beginner',
   provider,

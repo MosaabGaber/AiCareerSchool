@@ -21,6 +21,8 @@ const COURSES = [
     level: 'مبتدئ',
     badge: '🔴 لايف',
     badgeColor: 'bg-red-500',
+    thumbnail: '/claude.webp',
+    thumbnailAlt: 'كورس Claude من الصفر للاحتراف',
     thumbnailText: 'Claude from Zero to Pro',
     date: '2026-12-06',
     rating: 5,
@@ -353,7 +355,7 @@ export default function HomePage() {
                         <div style={{ position: 'relative', paddingTop: '56.25%' }}>
                           <img
                             src={course.thumbnail}
-                            alt={course.title}
+                            alt={course.thumbnailAlt ?? course.title}
                             className="absolute top-0 left-0 w-full h-full object-cover"
                           />
                         </div>
