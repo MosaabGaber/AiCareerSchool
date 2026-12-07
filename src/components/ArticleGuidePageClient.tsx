@@ -322,7 +322,11 @@ export function ArticleGuidePageClient({ guide }: ArticleGuidePageClientProps) {
         return (
           <div
             key={key}
-            className="rounded-2xl border border-[#067A4E]/30 bg-[#E8FBF2] p-4 sm:p-5 text-[#111111] text-sm sm:text-base leading-relaxed"
+            className={`rounded-2xl border p-4 sm:p-5 text-[#111111] text-sm sm:text-base leading-relaxed whitespace-pre-line ${
+              block.tone === 'purple'
+                ? 'border-purple-200 bg-purple-50'
+                : 'border-[#067A4E]/30 bg-[#E8FBF2]'
+            }`}
           >
             <Inline text={block.text} />
           </div>

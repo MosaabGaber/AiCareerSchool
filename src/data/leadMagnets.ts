@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { onePersonMarketingTeam } from './guides/onePersonMarketingTeam';
 import { geoAudit } from './guides/geoAudit';
+import { youtubeAgent } from './guides/youtubeAgent';
 
 export interface LeadMagnetStep1 {
   heading: string;
@@ -206,8 +207,8 @@ export type ArticleBlock =
   /** Quoted prompt to Claude: highlighted box with a copy button. */
   | { kind: 'prompt'; text: string }
   | { kind: 'table'; head: string[]; rows: string[][] }
-  /** Green tip box (💡). */
-  | { kind: 'tip'; text: string }
+  /** Tip box (💡): green by default, light purple with tone 'purple'. */
+  | { kind: 'tip'; text: string; tone?: 'green' | 'purple' }
   /** Yellow notice box (⚠️). */
   | { kind: 'warning'; text: string }
   /** Vertical flow of cards with arrows; the last card loops back. */
@@ -264,7 +265,7 @@ export const GUIDE_PUBLISHED_AT: Record<string, string> = {
   'ai-video-editor': '2026-11-28',
 };
 
-const ARTICLE_GUIDES: ArticleGuide[] = [geoAudit, onePersonMarketingTeam];
+const ARTICLE_GUIDES: ArticleGuide[] = [youtubeAgent, geoAudit, onePersonMarketingTeam];
 
 type PromptUnlockConfig = Omit<LeadMagnetPromptUnlock, 'promptText'> & {
   promptFile: string;
