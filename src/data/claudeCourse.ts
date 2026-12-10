@@ -106,3 +106,15 @@ export const trackClaudeViewContent = () => track('ViewContent', 'ViewContent', 
 
 export const trackClaudeInitiateCheckout = (plan: ClaudePlan) =>
   track('InitiateCheckout', 'InitiateCheckout', 'begin_checkout', plan);
+
+// Fired once when the hero video (VSL) scrolls into view.
+export const trackClaudeVslView = () => {
+  const win = w();
+  if (!win) return;
+  try {
+    win.fbq?.('trackCustom', 'VSLView', { content_name: CLAUDE_COURSE.nameEn });
+    win.gtag?.('event', 'vsl_view', { content_name: CLAUDE_COURSE.nameEn });
+  } catch (err) {
+    console.error('Tracking error:', err);
+  }
+};

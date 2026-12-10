@@ -13,6 +13,7 @@ import {
   claudeCheckoutHref,
   trackClaudeInitiateCheckout,
   trackClaudeViewContent,
+  trackClaudeVslView,
   type ClaudePlan,
 } from '../../data/claudeCourse';
 
@@ -219,12 +220,12 @@ function Hero({ groupFull }: { groupFull: boolean }) {
         aria-hidden
         className="pointer-events-none absolute inset-x-0 top-0 h-[760px] bg-[radial-gradient(55%_50%_at_75%_25%,rgba(251,233,225,0.95),transparent_70%),radial-gradient(40%_40%_at_15%_60%,rgba(251,233,225,0.6),transparent_70%)]"
       />
-      <div className="relative mx-auto grid max-w-6xl items-center gap-14 lg:grid-cols-[1.05fr_1fr] lg:gap-12">
+      <div className="relative mx-auto max-w-[900px]">
         <motion.div
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-          className="text-center lg:text-right"
+          className="text-center"
         >
           <span className="inline-flex items-center gap-2 rounded-full border border-[#F3D3C5] bg-white/80 px-4 py-1.5 text-sm font-bold text-[#1F1E1D] shadow-sm">
             🔴 لايف أونلاين — يبدأ {C.startDateAr}
@@ -236,11 +237,13 @@ function Hero({ groupFull }: { groupFull: boolean }) {
             من الصفر للاحتراف
           </h1>
 
-          <p className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-[#5E5D59] md:text-xl lg:mx-0">
+          <p className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-[#5E5D59] md:text-xl">
             من أول المحادثة لحد ما تعمل مواقع وتعدّل فيديوهات وتبني Agents، كله بـ Claude ومن غير ما تكتب كود.
           </p>
 
-          <div className="mt-9 flex flex-col items-stretch gap-3 sm:flex-row sm:justify-center lg:justify-start">
+          <HeroVideo />
+
+          <div className="mt-6 flex flex-col items-stretch gap-3 sm:flex-row sm:justify-center">
             <BookButton plan="group" groupFull={groupFull} className="px-8 py-4 text-lg">
               احجز مكانك في الجروب
             </BookButton>
@@ -251,16 +254,48 @@ function Hero({ groupFull }: { groupFull: boolean }) {
 
           <p className="mt-5 text-sm text-[#8A8780]">مش محتاج أي خبرة قبل كده · الدفع بإنستاباي أو فودافون كاش</p>
         </motion.div>
-
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
-        >
-          <ChatMockup />
-        </motion.div>
       </div>
     </section>
+  );
+}
+
+const VSL_SRC =
+  'https://player.mediadelivery.net/embed/631325/66d5d9dc-906d-4597-bf23-df3b2d84958a?autoplay=false&preload=true&responsive=true';
+
+function HeroVideo() {
+  const ref = useRef<HTMLDivElement>(null);
+
+  // vsl_view / VSLView once, when the video scrolls into view
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || typeof IntersectionObserver === 'undefined') return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          trackClaudeVslView();
+          io.disconnect();
+        }
+      },
+      { threshold: 0.5 }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  return (
+    <div ref={ref} className="mt-9">
+      <p className="mb-3 text-sm font-bold text-[#1F1E1D] md:text-base">🎥 اتفرج على الفيديو ده الأول (دقيقتين)</p>
+      <div className="overflow-hidden rounded-2xl border border-[#F3D3C5] bg-[#1F1E1D] shadow-[0_20px_50px_-20px_rgba(31,30,29,0.35)]">
+        <iframe
+          src={VSL_SRC}
+          title="فيديو كورس Claude من الصفر للاحتراف"
+          loading="lazy"
+          allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture; fullscreen"
+          allowFullScreen
+          className="block aspect-video w-full border-0"
+        />
+      </div>
+    </div>
   );
 }
 
@@ -311,6 +346,11 @@ function WhyClaude() {
           </Reveal>
         ))}
       </div>
+      <Reveal>
+        <div className="mx-auto mt-14 max-w-xl">
+          <ChatMockup />
+        </div>
+      </Reveal>
     </section>
   );
 }
