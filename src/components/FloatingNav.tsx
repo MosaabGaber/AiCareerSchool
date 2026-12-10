@@ -10,15 +10,24 @@ export function FloatingNav() {
   const router = useRouter();
   const pathname = usePathname();
 
-  const isClaude = pathname === '/claude-course';
+  // checkout pages get the same navbar as their course page
+  const isClaudeCheckout = pathname === '/claude-course-checkout';
+  const isClaude = pathname === '/claude-course' || isClaudeCheckout;
   const isLight = pathname === '/real-estate' || pathname === '/web-creation' || isClaude;
 
-  const isAiAgents = pathname === '/ai-agents';
+  const isAiAgentsCheckout = pathname === '/ai-agents-checkout';
+  const isAiAgents = pathname === '/ai-agents' || isAiAgentsCheckout;
   // accent for light pages: warm terracotta on /claude-course, green elsewhere
   const lightAccent = isClaude ? 'text-[#C2603F]' : 'text-[#00944d]';
 
   const handleJoinNow = () => {
-    if (isClaude) {
+    if (isClaudeCheckout) {
+      // already on the checkout: stay on it, keep the current plan, no second InitiateCheckout
+      const plan = new URLSearchParams(window.location.search).get('plan') === 'private' ? 'private' : 'group';
+      router.push(claudeCheckoutHref(plan));
+    } else if (isAiAgentsCheckout) {
+      router.push('/ai-agents-checkout');
+    } else if (isClaude) {
       // the checkout switches to 1-on-1 by itself if the group is full
       trackClaudeInitiateCheckout('group');
       // client-side navigation so the page (and the pixel requests) aren't torn down
