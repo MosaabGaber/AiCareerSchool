@@ -190,6 +190,7 @@ export function ClaudeCoursePageClient({ seatsLeft }: { seatsLeft: number | null
         <Hero groupFull={groupFull} />
         <SeatsStrip seatsLeft={seatsLeft} />
         <WhyClaude />
+        <ChatDemo />
         <Modules />
         <Build />
         <Audience />
@@ -346,8 +347,18 @@ function WhyClaude() {
           </Reveal>
         ))}
       </div>
+    </section>
+  );
+}
+
+// ------------------------------------------------------------- demo ----
+
+function ChatDemo() {
+  return (
+    <section className="px-5 pb-20 md:px-8 md:pb-28">
+      <h2 className="mb-8 text-center text-2xl font-extrabold text-[#1F1E1D] md:text-3xl">شوف Claude بيعمل إيه في ثواني 👇</h2>
       <Reveal>
-        <div className="mx-auto mt-14 max-w-xl">
+        <div className="mx-auto max-w-[700px]">
           <ChatMockup />
         </div>
       </Reveal>
