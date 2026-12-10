@@ -68,7 +68,7 @@ const makeEventId = () => 'event_' + Date.now() + '_' + Math.random().toString(3
 
 const w = () => (typeof window !== 'undefined' ? (window as any) : null);
 
-function track(fb: string, tt: string, ga: string, plan: ClaudePlan | null) {
+function track(fb: string, tt: string, ga: string, plan: ClaudePlan | null, fbName?: string) {
   const win = w();
   if (!win) return;
   try {
@@ -80,7 +80,7 @@ function track(fb: string, tt: string, ga: string, plan: ClaudePlan | null) {
     win.fbq?.(
       'track',
       fb,
-      { value: p.price, currency: 'EGP', content_name: name, content_ids: [id], content_type: 'product', ...extra },
+      { value: p.price, currency: 'EGP', content_name: fbName ?? name, content_ids: [id], content_type: 'product', ...extra },
       { eventID: makeEventId() }
     );
     win.ttq?.track(tt, {
@@ -105,7 +105,7 @@ function track(fb: string, tt: string, ga: string, plan: ClaudePlan | null) {
 export const trackClaudeViewContent = () => track('ViewContent', 'ViewContent', 'view_item', null);
 
 export const trackClaudeInitiateCheckout = (plan: ClaudePlan) =>
-  track('InitiateCheckout', 'InitiateCheckout', 'begin_checkout', plan);
+  track('InitiateCheckout', 'InitiateCheckout', 'begin_checkout', plan, 'Claude Course');
 
 // Fired once when the hero video (VSL) scrolls into view.
 export const trackClaudeVslView = () => {

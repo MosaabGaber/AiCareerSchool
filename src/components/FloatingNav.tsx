@@ -21,7 +21,8 @@ export function FloatingNav() {
     if (isClaude) {
       // the checkout switches to 1-on-1 by itself if the group is full
       trackClaudeInitiateCheckout('group');
-      window.location.href = claudeCheckoutHref('group');
+      // client-side navigation so the page (and the pixel requests) aren't torn down
+      router.push(claudeCheckoutHref('group'));
     } else if (isAiAgents) {
       trackAiAgentsInitiateCheckout();
       window.location.href = '/ai-agents-checkout';
