@@ -10,6 +10,10 @@
 - [AI Agents & Automations — Live](https://www.aicareerschool.com/ai-agents): Live online course, one session per week for a month (4 live sessions, recorded). Build AI agents and no-code automations with Claude and Claude Code for customer replies, lead follow-up, content and daily reports, plus how to sell these systems to clients. No coding needed. Price: 5,000 EGP (was 7,500). Payment: InstaPay or Vodafone Cash. Language: Arabic.
 - [AI for Real Estate](https://www.aicareerschool.com/real-estate): AI-powered real estate photography, video tours, and interior design visualization. Price: 1,500 EGP. Language: Arabic.
 
+## For Companies
+
+- [AI Transformation for Companies](https://www.aicareerschool.com/business): B2B program for companies in Egypt and MENA. Three parts in one program: hands-on AI training for every employee on their own workflow (Claude, ChatGPT, automation tools), building AI systems, agents and automations for each department on the company's own data and tools, and updating the team's way of working. Covers marketing, sales, customer service, HR, finance and operations. Process: company analysis, custom written plan, training plus building, handover with follow-up support. Packages: Starter (1–2 departments), Growth (3–4 departments), Whole Company. Price depends on company size and number of departments; quoted after a free 30-minute consultation call. Training online or on-site. Language: Arabic.
+
 ## Blog
 
 - [AI Content Creation: Complete Beginner's Guide (2026)](https://www.aicareerschool.com/blog/ai-content-creation-beginners-guide): Step-by-step guide to AI content creation with free tools for images, video, and voice, a full worked example, and a 30-day starter plan.

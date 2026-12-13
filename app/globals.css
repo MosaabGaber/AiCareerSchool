@@ -240,3 +240,43 @@
   .claude-caret { animation: none; }
   .claude-live-halo { opacity: 0; }
 }
+
+/* ==========================================================================
+   /business — corporate page
+   ========================================================================== */
+.business-page ::selection {
+  background: #D97757;
+  color: #fff;
+}
+
+/* calculator sliders (RTL: filled from the right) */
+.biz-range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 999px;
+  background: linear-gradient(to left, #D97757 var(--pct), #E6E0D6 var(--pct));
+  outline: none;
+  cursor: pointer;
+}
+.biz-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #fff;
+  border: 3px solid #D97757;
+  box-shadow: 0 4px 12px rgba(217, 119, 87, 0.45);
+  transition: transform 0.15s;
+}
+.biz-range::-webkit-slider-thumb:active { transform: scale(1.12); }
+.biz-range::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #fff;
+  border: 3px solid #D97757;
+  box-shadow: 0 4px 12px rgba(217, 119, 87, 0.45);
+}
+.biz-range:focus-visible { outline: 2px solid #1D4ED8; outline-offset: 6px; }
