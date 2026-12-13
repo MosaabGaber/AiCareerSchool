@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Check, Loader2 } from 'lucide-react';
+import { Check, CheckCircle2, Loader2 } from 'lucide-react';
 import {
   COMPANY_SIZES,
   DEPARTMENTS,
@@ -114,7 +114,9 @@ export function BookingForm() {
             className="rounded-3xl border border-white/10 bg-white/[0.04] px-6 py-14 text-center"
             role="status"
           >
-            <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-full bg-[#D97757]/15 text-3xl">✅</div>
+            <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-full bg-[#22C55E]/15 text-[#22C55E]">
+              <CheckCircle2 size={36} strokeWidth={1.75} aria-hidden />
+            </div>
             <h3 className="text-2xl font-extrabold text-white md:text-3xl">وصلنا طلبك!</h3>
             <p className="mx-auto mt-3 max-w-md text-base leading-relaxed text-white/70 md:text-lg">
               هنتواصل معاك على واتساب خلال 24 ساعة نحدد ميعاد المكالمة.
@@ -178,7 +180,7 @@ export function BookingForm() {
                           : 'border-white/15 bg-white/[0.04] text-white/75 hover:border-white/35'
                       }`}
                     >
-                      {on && <Check size={14} strokeWidth={3} />}
+                      {on && <Check size={16} strokeWidth={1.75} />}
                       {d.name}
                     </button>
                   );
@@ -215,7 +217,7 @@ export function BookingForm() {
             >
               {status === 'sending' ? (
                 <>
-                  <Loader2 size={20} className="animate-spin" /> بنبعت طلبك…
+                  <Loader2 size={18} strokeWidth={1.75} className="animate-spin" /> بنبعت طلبك…
                 </>
               ) : (
                 'احجز المكالمة'

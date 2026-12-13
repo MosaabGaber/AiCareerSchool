@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
+import { Check } from 'lucide-react';
 import { DEPARTMENTS } from '../../data/corporate';
 
 // Square map: SVG (0..100 units) for lines and pulses, HTML pills on top for the
@@ -121,11 +122,12 @@ export function CompanyMap() {
               initial={false}
               animate={{ opacity: lit ? 1 : 0, y: lit ? 0 : -4 }}
               transition={{ duration: 0.35 }}
-              className={`pointer-events-none absolute left-1/2 -translate-x-1/2 whitespace-nowrap rounded-md bg-white px-2 py-0.5 text-[10px] font-extrabold text-[#0B1B3F] shadow-lg sm:text-[11px] ${
+              className={`pointer-events-none absolute left-1/2 flex -translate-x-1/2 items-center gap-1 whitespace-nowrap rounded-md bg-white px-2 py-0.5 text-[10px] font-extrabold text-[#0B1B3F] shadow-lg sm:text-[11px] ${
                 n.y > C ? 'bottom-full mb-1.5' : 'top-full mt-1.5'
               }`}
             >
-              ✓ سيستم شغال
+              <Check size={12} strokeWidth={1.75} className="text-[#D97757]" aria-hidden />
+              سيستم شغال
             </motion.div>
           </div>
         );

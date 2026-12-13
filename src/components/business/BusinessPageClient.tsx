@@ -13,14 +13,31 @@ import {
 } from 'framer-motion';
 import {
   BarChart3,
-  Briefcase,
+  Blocks,
+  Building,
+  Building2,
+  CalendarDays,
   Check,
   ChevronDown,
-  Cog,
-  Headphones,
+  ClipboardList,
+  Clock,
+  GraduationCap,
+  Hammer,
+  Headset,
+  Layers,
   Megaphone,
+  Puzzle,
+  RefreshCw,
+  Rocket,
+  Search,
+  Settings2,
   ShieldCheck,
-  Users,
+  Sprout,
+  TrendingUp,
+  UserSearch,
+  UsersRound,
+  Wallet,
+  Zap,
   type LucideIcon,
 } from 'lucide-react';
 import { Footer } from '../Footer';
@@ -39,20 +56,22 @@ import {
 const TRUST = ['تدريب عملي على شغلكم الحقيقي', 'سيستمات شغالة من أول شهر', 'متابعة ودعم بعد التسليم'];
 
 const PROBLEMS = [
-  { emoji: '⏳', title: 'ساعات بتضيع كل يوم', body: 'تقارير، إيميلات، متابعات، وشغل متكرر بياكل وقت فريقك.' },
-  { emoji: '📉', title: 'فريق مش مواكب', body: 'الموظفين بيستخدموا الـ AI كشات وبس، أو مش بيستخدموه خالص.' },
-  { emoji: '🧩', title: 'حلول متفرقة', body: 'كورسات عامة مش على شغلكم، وأدوات محدش بيربطها ببعض.' },
+  { icon: Clock, title: 'ساعات بتضيع كل يوم', body: 'تقارير، إيميلات، متابعات، وشغل متكرر بياكل وقت فريقك.' },
+  { icon: UsersRound, title: 'فريق مش مواكب', body: 'الموظفين بيستخدموا الـ AI كشات وبس، أو مش بيستخدموه خالص.' },
+  { icon: Puzzle, title: 'حلول متفرقة', body: 'كورسات عامة مش على شغلكم، وأدوات محدش بيربطها ببعض.' },
 ];
 
 const PILLARS = [
   {
     n: '1',
+    icon: GraduationCap,
     title: 'بنعلّم',
     body: 'تدريب عملي لكل موظف، على الـ Workflow بتاعه هو، بأدوات زي Claude و ChatGPT وأدوات الـ Automation.',
   },
-  { n: '2', title: 'بنبني', body: 'لكل قسم سيستمات و AI Agents و Automations شغالة على داتا وأدوات شركتك.' },
+  { n: '2', icon: Blocks, title: 'بنبني', body: 'لكل قسم سيستمات و AI Agents و Automations شغالة على داتا وأدوات شركتك.' },
   {
     n: '3',
+    icon: RefreshCw,
     title: 'بنطوّر',
     body: 'بنراجع طريقة شغلكم الحالية ونحدّثها، عشان الـ AI يبقى جزء طبيعي من الشغل اليومي، مش حاجة زيادة.',
   },
@@ -70,7 +89,7 @@ const DEPT_TABS: { id: string; name: string; icon: LucideIcon; learn: string; bu
   {
     id: 'sales',
     name: 'المبيعات',
-    icon: Briefcase,
+    icon: TrendingUp,
     learn: 'ريسيرش العملاء، كتابة العروض، والمتابعة الذكية.',
     build: 'متابعة أوتوماتيك لكل ليد + عروض أسعار بتتكتب في دقايق.',
     result: 'ولا عميل بيضيع، وردود أسرع.',
@@ -78,7 +97,7 @@ const DEPT_TABS: { id: string; name: string; icon: LucideIcon; learn: string; bu
   {
     id: 'support',
     name: 'خدمة العملاء',
-    icon: Headphones,
+    icon: Headset,
     learn: 'ردود أسرع وأدق بالـ AI.',
     build: 'Agent يرد على واتساب والموقع 24 ساعة ويحوّل الحالات المهمة للفريق.',
     result: 'رد في ثواني، وفريق مركّز على اللي يستاهل.',
@@ -86,7 +105,7 @@ const DEPT_TABS: { id: string; name: string; icon: LucideIcon; learn: string; bu
   {
     id: 'hr',
     name: 'الموارد البشرية',
-    icon: Users,
+    icon: UserSearch,
     learn: 'كتابة الإعلانات، فرز السي في، وتجهيز الموظفين الجداد.',
     build: 'فرز أوتوماتيك للمتقدمين + نظام Onboarding.',
     result: 'توظيف أسرع ومجهود أقل.',
@@ -102,7 +121,7 @@ const DEPT_TABS: { id: string; name: string; icon: LucideIcon; learn: string; bu
   {
     id: 'operations',
     name: 'العمليات والإدارة',
-    icon: Cog,
+    icon: Settings2,
     learn: 'تنظيم المهام والمتابعة وكتابة الـ SOPs.',
     build: 'داشبورد يومي للإدارة + Automations للمهام المتكررة.',
     result: 'صورة كاملة عن الشركة كل يوم الصبح.',
@@ -110,10 +129,10 @@ const DEPT_TABS: { id: string; name: string; icon: LucideIcon; learn: string; bu
 ];
 
 const STEPS = [
-  { title: 'تحليل الشركة', body: 'بنقعد مع كل قسم، ونحدد المهام اللي بتاخد أكتر وقت، والأهداف.' },
-  { title: 'خطة مخصصة', body: 'خطة تدريب وسيستمات مكتوبة لكل قسم، بأولويات واضحة.' },
-  { title: 'تدريب + بناء', body: 'سيشنات عملية لكل فريق، وفي نفس الوقت بنبني السيستمات معاهم.' },
-  { title: 'تسليم ومتابعة', body: 'السيستمات شغالة، والفريق عارف يستخدمها ويطورها، ومعاكم دعم بعد التسليم.' },
+  { icon: Search, title: 'تحليل الشركة', body: 'بنقعد مع كل قسم، ونحدد المهام اللي بتاخد أكتر وقت، والأهداف.' },
+  { icon: ClipboardList, title: 'خطة مخصصة', body: 'خطة تدريب وسيستمات مكتوبة لكل قسم، بأولويات واضحة.' },
+  { icon: Hammer, title: 'تدريب + بناء', body: 'سيشنات عملية لكل فريق، وفي نفس الوقت بنبني السيستمات معاهم.' },
+  { icon: Rocket, title: 'تسليم ومتابعة', body: 'السيستمات شغالة، والفريق عارف يستخدمها ويطورها، ومعاكم دعم بعد التسليم.' },
 ];
 
 const INCLUDED = [
@@ -131,21 +150,23 @@ const INCLUDED = [
 ];
 
 const WHY = [
-  { emoji: '🎓', title: 'بنعلّم وبنبني', body: 'مش مدربين بس، ولا مبرمجين بس. احنا الاتنين.' },
-  { emoji: '🏢', title: 'على شغلكم انتو', body: 'كل حاجة متفصّلة على شركتك وأدواتك وفريقك، مش كورس عام.' },
-  { emoji: '🚀', title: 'دايماً محدّثين', body: 'بنشتغل بأحدث أدوات الـ AI كل يوم، وبننقل ده لفريقك.' },
+  { icon: Layers, title: 'بنعلّم وبنبني', body: 'مش مدربين بس، ولا مبرمجين بس. احنا الاتنين.' },
+  { icon: Building2, title: 'على شغلكم انتو', body: 'كل حاجة متفصّلة على شركتك وأدواتك وفريقك، مش كورس عام.' },
+  { icon: Zap, title: 'دايماً محدّثين', body: 'بنشتغل بأحدث أدوات الـ AI كل يوم، وبننقل ده لفريقك.' },
 ];
 
-const PACKAGES: { name: string; scope: string; items: string[]; featured?: boolean; note?: string }[] = [
-  { name: 'البداية', scope: 'قسم أو قسمين', items: ['تدريب الفريق', 'سيستمين جاهزين', 'شهر متابعة'] },
+const PACKAGES: { name: string; icon: LucideIcon; scope: string; items: string[]; featured?: boolean; note?: string }[] = [
+  { name: 'البداية', icon: Sprout, scope: 'قسم أو قسمين', items: ['تدريب الفريق', 'سيستمين جاهزين', 'شهر متابعة'] },
   {
     name: 'النمو',
+    icon: TrendingUp,
     scope: '3 إلى 4 أقسام',
     items: ['تدريب كل الفرق', 'سيستمات لكل قسم', 'تطوير الـ Workflows', '3 شهور متابعة'],
     featured: true,
   },
   {
     name: 'الشركة بالكامل',
+    icon: Building,
     scope: 'كل الأقسام',
     items: ['برنامج تحويل كامل', 'سيستمات مخصصة', 'دعم وتحديث مستمر'],
     note: 'سعر حسب الشركة',
@@ -202,6 +223,31 @@ function Section({
     <section id={id} className={`relative scroll-mt-24 px-5 py-20 md:px-8 md:py-28 ${dark ? NAVY : IVORY} ${className}`}>
       <div className="relative mx-auto max-w-6xl">{children}</div>
     </section>
+  );
+}
+
+const STROKE = 1.75;
+
+/** 44px rounded-square icon tile. Dark sections: orange on orange tint. Light: blue on blue tint. */
+function IconTile({ icon: Icon, dark, size = 22, className = '' }: { icon: LucideIcon; dark?: boolean; size?: number; className?: string }) {
+  return (
+    <span
+      className={`inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-[12px] ${
+        dark ? 'bg-[rgba(217,119,87,0.12)] text-[#D97757]' : 'bg-[#E8EEFC] text-[#1D4ED8]'
+      } ${className}`}
+      aria-hidden
+    >
+      <Icon size={size} strokeWidth={STROKE} />
+    </span>
+  );
+}
+
+/** Small orange check in a 20px light-orange circle (checklists, trust lines). */
+function CheckDot({ className = '' }: { className?: string }) {
+  return (
+    <span className={`inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[rgba(217,119,87,0.15)] text-[#D97757] ${className}`} aria-hidden>
+      <Check size={14} strokeWidth={STROKE} />
+    </span>
   );
 }
 
@@ -349,16 +395,14 @@ function Hero() {
               className="inline-flex items-center justify-center gap-2 rounded-2xl border border-white/20 bg-white/[0.04] px-7 py-4 text-base font-bold text-white transition-colors hover:bg-white/[0.1]"
             >
               شوف البرنامج بيشمل إيه
-              <ChevronDown size={18} />
+              <ChevronDown size={18} strokeWidth={STROKE} />
             </button>
           </div>
 
           <ul className="mt-8 flex flex-col items-center gap-2.5 text-sm text-white/75 sm:flex-row sm:flex-wrap sm:justify-center sm:gap-x-6 lg:justify-start">
             {TRUST.map((t) => (
               <li key={t} className="flex items-center gap-2">
-                <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#D97757]/20 text-[#F0A285]">
-                  <Check size={13} strokeWidth={3} />
-                </span>
+                <CheckDot />
                 {t}
               </li>
             ))}
@@ -396,8 +440,8 @@ function Problem() {
         {PROBLEMS.map((p, i) => (
           <Reveal key={p.title} delay={i * 0.08}>
             <div className={`h-full rounded-3xl border border-[#E6E0D6] bg-white p-7 shadow-[0_1px_2px_rgba(11,27,63,0.04),0_12px_32px_-16px_rgba(11,27,63,0.15)] hover:shadow-[0_1px_2px_rgba(11,27,63,0.04),0_22px_44px_-18px_rgba(11,27,63,0.25)] ${lift}`}>
-              <div className="text-3xl">{p.emoji}</div>
-              <h3 className="mt-4 text-xl font-extrabold text-[#0B1B3F]">{p.title}</h3>
+              <IconTile icon={p.icon} />
+              <h3 className="mt-5 text-xl font-extrabold text-[#0B1B3F]">{p.title}</h3>
               <p className="mt-2 text-[15px] leading-relaxed">{p.body}</p>
             </div>
           </Reveal>
@@ -424,8 +468,11 @@ function Offer() {
           <Reveal key={p.n} delay={i * 0.1}>
             <div className={`relative h-full overflow-hidden rounded-3xl border border-white/10 bg-white/[0.04] p-8 hover:border-white/20 ${lift}`}>
               <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-l from-[#D97757] to-[#F0A285]" />
-              <div className="text-6xl font-extrabold leading-none text-white/10" dir="ltr">0{p.n}</div>
-              <h3 className="mt-4 text-2xl font-extrabold text-white">
+              <div className="flex items-start justify-between">
+                <IconTile icon={p.icon} dark size={24} />
+                <div className="text-6xl font-extrabold leading-none text-white/10" dir="ltr">0{p.n}</div>
+              </div>
+              <h3 className="mt-5 text-2xl font-extrabold text-white">
                 {p.n}. {p.title}
               </h3>
               <p className="mt-3 text-[15px] leading-[1.9] text-white/70">{p.body}</p>
@@ -496,7 +543,7 @@ function ByDepartment() {
                     transition={{ type: 'spring', stiffness: 400, damping: 34 }}
                   />
                 )}
-                <Icon size={16} className={`relative ${on ? 'text-[#F0A285]' : 'text-[#1D4ED8]'}`} />
+                <Icon size={16} strokeWidth={STROKE} className={`relative ${on ? 'text-[#F0A285]' : 'text-[#1D4ED8]'}`} />
                 <span className="relative">{t.name}</span>
               </button>
             );
@@ -556,11 +603,11 @@ function HowItWorks() {
       <SectionTitle dark title="إزاي بنشتغل" />
       <div ref={ref} className="relative">
         {/* desktop line (fills right → left) */}
-        <div aria-hidden className="absolute right-[12.5%] left-[12.5%] top-7 hidden h-0.5 bg-white/10 md:block">
+        <div aria-hidden className="absolute right-[12.5%] left-[12.5%] top-[22px] hidden h-0.5 bg-white/10 md:block">
           <motion.div style={{ scaleX: fill }} className="h-full origin-right bg-gradient-to-l from-[#D97757] to-[#F0A285]" />
         </div>
         {/* mobile line (fills top → bottom) */}
-        <div aria-hidden className="absolute bottom-7 right-7 top-7 w-0.5 bg-white/10 md:hidden">
+        <div aria-hidden className="absolute bottom-[22px] right-[21px] top-[22px] w-0.5 bg-white/10 md:hidden">
           <motion.div style={{ scaleY: fill }} className="h-full w-full origin-top bg-gradient-to-b from-[#D97757] to-[#F0A285]" />
         </div>
 
@@ -568,11 +615,12 @@ function HowItWorks() {
           {STEPS.map((s, i) => (
             <Reveal key={s.title} delay={i * 0.1}>
               <li className="flex gap-5 md:flex-col md:items-center md:text-center">
-                <div className="relative z-10 flex h-14 w-14 shrink-0 items-center justify-center rounded-full border border-[#D97757]/50 bg-[#0B1B3F] text-xl font-extrabold text-white shadow-[0_0_0_6px_#0B1B3F,0_0_30px_rgba(217,119,87,0.35)]">
-                  {i + 1}
+                <div className="relative z-10 shrink-0 rounded-[12px] bg-[#0B1B3F] shadow-[0_0_0_6px_#0B1B3F,0_0_30px_rgba(217,119,87,0.3)]">
+                  <IconTile icon={s.icon} dark />
                 </div>
                 <div>
-                  <h3 className="text-xl font-extrabold text-white md:mt-5">{s.title}</h3>
+                  <div className="text-xs font-extrabold text-[#D97757] md:mt-5">{i + 1}</div>
+                  <h3 className="mt-1 text-xl font-extrabold text-white">{s.title}</h3>
                   <p className="mt-2 text-[15px] leading-[1.85] text-white/65">{s.body}</p>
                 </div>
               </li>
@@ -632,9 +680,9 @@ function Calculator() {
 
           <div className={`relative flex flex-col justify-center gap-6 overflow-hidden ${NAVY} p-6 sm:p-9`}>
             <div aria-hidden className="pointer-events-none absolute -bottom-24 -left-24 h-72 w-72 rounded-full bg-[#D97757]/20 blur-[90px]" />
-            <Result label="ساعات بتضيع في الشهر" value={monthlyHours} suffix=" ساعة" />
-            <Result label="تكلفتها في الشهر" value={monthlyCost} suffix=" ج.م" />
-            <Result label="تكلفتها في السنة" value={yearlyCost} suffix=" ج.م" big />
+            <Result icon={Clock} label="ساعات بتضيع في الشهر" value={monthlyHours} suffix=" ساعة" />
+            <Result icon={Wallet} label="تكلفتها في الشهر" value={monthlyCost} suffix=" ج.م" />
+            <Result icon={CalendarDays} label="تكلفتها في السنة" value={yearlyCost} suffix=" ج.م" big />
             <p className="relative text-xs leading-relaxed text-white/50" aria-live="polite">
               {`≈ ${monthlyHours.toLocaleString('en-US')} ساعة × ${Math.round(hourly).toLocaleString('en-US')} ج.م للساعة (المرتب ÷ 176 ساعة)`}
             </p>
@@ -699,13 +747,16 @@ function Slider({
   );
 }
 
-function Result({ label, value, suffix, big }: { label: string; value: number; suffix: string; big?: boolean }) {
+function Result({ icon, label, value, suffix, big }: { icon: LucideIcon; label: string; value: number; suffix: string; big?: boolean }) {
   return (
-    <div className={`relative ${big ? 'rounded-2xl border border-[#D97757]/40 bg-[#D97757]/10 p-5' : 'border-b border-white/10 pb-5'}`}>
+    <div className={`relative flex items-start gap-4 ${big ? 'rounded-2xl border border-[#D97757]/40 bg-[#D97757]/10 p-5' : 'border-b border-white/10 pb-5'}`}>
+      <IconTile icon={icon} dark />
+      <div className="min-w-0">
       <div className="text-sm font-bold text-white/60">{label}</div>
       <div className={`mt-1 font-extrabold ${big ? 'text-4xl text-[#F6B49B] sm:text-5xl' : 'text-3xl text-white sm:text-4xl'}`}>
         <CountUp value={Math.round(value)} />
         <span className="ms-2 text-base font-bold text-white/60">{suffix.trim()}</span>
+      </div>
       </div>
     </div>
   );
@@ -721,9 +772,7 @@ function Included() {
         {INCLUDED.map((item, i) => (
           <Reveal key={item} delay={(i % 6) * 0.04}>
             <li className="flex items-start gap-3.5 border-b border-white/[0.08] py-4">
-              <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#D97757] text-white">
-                <Check size={14} strokeWidth={3} />
-              </span>
+              <CheckDot className="mt-1" />
               <span className="text-base leading-relaxed text-white/85 md:text-[17px]">{item}</span>
             </li>
           </Reveal>
@@ -762,8 +811,8 @@ function WhyUs() {
         {WHY.map((w, i) => (
           <Reveal key={w.title} delay={i * 0.08}>
             <div className={`h-full rounded-3xl border border-white/10 bg-gradient-to-b from-white/[0.06] to-white/[0.02] p-8 hover:border-white/20 ${lift}`}>
-              <div className="text-3xl">{w.emoji}</div>
-              <h3 className="mt-4 text-xl font-extrabold text-white">{w.title}</h3>
+              <IconTile icon={w.icon} dark />
+              <h3 className="mt-5 text-xl font-extrabold text-white">{w.title}</h3>
               <p className="mt-2 text-[15px] leading-[1.85] text-white/65">{w.body}</p>
             </div>
           </Reveal>
@@ -794,12 +843,13 @@ function Packages() {
                   الأكتر اختياراً
                 </span>
               )}
-              <h3 className={`text-2xl font-extrabold ${p.featured ? 'text-white' : 'text-[#0B1B3F]'}`}>{p.name}</h3>
+              <IconTile icon={p.icon} dark={p.featured} size={24} />
+              <h3 className={`mt-5 text-2xl font-extrabold ${p.featured ? 'text-white' : 'text-[#0B1B3F]'}`}>{p.name}</h3>
               <div className={`mt-1 text-sm font-bold ${p.featured ? 'text-[#F0A285]' : 'text-[#1D4ED8]'}`}>{p.scope}</div>
               <ul className="mt-6 flex-1 space-y-3">
                 {p.items.map((it) => (
                   <li key={it} className={`flex items-start gap-2.5 text-[15px] ${p.featured ? 'text-white/85' : 'text-[#3A4357]'}`}>
-                    <Check size={18} strokeWidth={2.5} className="mt-0.5 shrink-0 text-[#D97757]" />
+                    <CheckDot className="mt-0.5" />
                     {it}
                   </li>
                 ))}
@@ -842,7 +892,7 @@ function Faq() {
                   className="flex w-full items-center justify-between gap-4 py-5 text-right text-lg font-bold text-white transition-colors hover:text-[#F0A285]"
                 >
                   {f.q}
-                  <ChevronDown size={20} className={`shrink-0 text-white/50 transition-transform duration-300 ${on ? 'rotate-180' : ''}`} />
+                  <ChevronDown size={18} strokeWidth={STROKE} className={`shrink-0 text-white/50 transition-transform duration-300 ${on ? 'rotate-180' : ''}`} />
                 </button>
               </h3>
               <AnimatePresence initial={false}>
