@@ -1,15 +1,14 @@
 'use client';
 
-// One checkout, two plans. The shared InstaPay / Vodafone Cash checkout does
-// the rest; this only adds the plan switcher and passes the plan's props.
+// One checkout, two plans, two steps (details → payment). This adds the plan
+// switcher; ClaudeTwoStepCheckout does the rest.
 
 import { useState } from 'react';
-import { ManualPaymentCheckout } from '../ManualPaymentCheckout';
+import { ClaudeTwoStepCheckout } from './ClaudeTwoStepCheckout';
 import { CLAUDE_COURSE as C, CLAUDE_PLANS, type ClaudePlan } from '../../data/claudeCourse';
 
 export function ClaudeCheckoutClient({ initialPlan, groupFull }: { initialPlan: ClaudePlan; groupFull: boolean }) {
   const [plan, setPlan] = useState<ClaudePlan>(groupFull ? 'private' : initialPlan);
-  const p = CLAUDE_PLANS[plan];
 
   const choose = (next: ClaudePlan) => {
     if (next === plan || (next === 'group' && groupFull)) return;
@@ -61,17 +60,5 @@ export function ClaudeCheckoutClient({ initialPlan, groupFull }: { initialPlan: 
     </div>
   );
 
-  return (
-    <ManualPaymentCheckout
-      courseName={p.name}
-      courseNameEn={p.nameEn}
-      courseId={p.id}
-      price={p.price}
-      oldPrice={p.oldPrice}
-      backHref={C.pagePath}
-      plan={plan}
-      headerSlot={switcher}
-      whatsappText={`انا اشتركت في كورس Claude (${plan === 'group' ? 'لايف جروب' : 'لايف 1 على 1'}) و رفعت صورة التحويل`}
-    />
-  );
+  return <ClaudeTwoStepCheckout plan={plan} switcher={switcher} />;
 }
