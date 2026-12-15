@@ -3,6 +3,7 @@ import path from 'node:path';
 import { onePersonMarketingTeam } from './guides/onePersonMarketingTeam';
 import { geoAudit } from './guides/geoAudit';
 import { youtubeAgent } from './guides/youtubeAgent';
+import { motionGraphicsAd } from './guides/motionGraphicsAd';
 
 export interface LeadMagnetStep1 {
   heading: string;
@@ -233,6 +234,8 @@ export type ArticleItem =
       linkLine?: string;
       href: string;
       buttonLabel: string;
+      /** Button color: purple (default) or orange. */
+      buttonTone?: 'purple' | 'orange';
     };
 
 /** Open (ungated) long-form guide with sections and course CTA cards. */
@@ -265,7 +268,7 @@ export const GUIDE_PUBLISHED_AT: Record<string, string> = {
   'ai-video-editor': '2026-11-28',
 };
 
-const ARTICLE_GUIDES: ArticleGuide[] = [youtubeAgent, geoAudit, onePersonMarketingTeam];
+const ARTICLE_GUIDES: ArticleGuide[] = [motionGraphicsAd, youtubeAgent, geoAudit, onePersonMarketingTeam];
 
 type PromptUnlockConfig = Omit<LeadMagnetPromptUnlock, 'promptText'> & {
   promptFile: string;

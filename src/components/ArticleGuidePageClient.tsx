@@ -412,7 +412,11 @@ export function ArticleGuidePageClient({ guide }: ArticleGuidePageClientProps) {
           <Link
             href={item.href}
             onClick={() => handleCtaClick(item)}
-            className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-outfit font-bold text-base transition-all shadow-sm hover:shadow-md"
+            className={`inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl ${
+              item.buttonTone === 'orange'
+                ? 'bg-orange-500 hover:bg-orange-400'
+                : 'bg-purple-600 hover:bg-purple-500'
+            } text-white font-outfit font-bold text-base transition-all shadow-sm hover:shadow-md`}
           >
             <span>{item.buttonLabel}</span>
             <ArrowLeft className="w-4 h-4" />
