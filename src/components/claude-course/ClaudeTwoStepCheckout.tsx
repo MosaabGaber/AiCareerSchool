@@ -17,6 +17,7 @@ import { AnimatePresence, MotionConfig, motion } from 'framer-motion';
 import { createClient } from '@supabase/supabase-js';
 import { InfoModal } from '../InfoModal';
 import { CLAUDE_COURSE as C, CLAUDE_PLANS, type ClaudePlan } from '../../data/claudeCourse';
+import type { ClaudePlanPrice } from '../../data/claudeCoursePricing';
 import { EMAIL_REGEX, normalizeEgyptPhone } from '../../lib/egyptPhone';
 
 const supabase = createClient(
@@ -49,7 +50,6 @@ interface Saved {
   attribution: Record<string, string>;
 }
 
-const fmt = (n: number) => n.toLocaleString('en-US');
 const makeEventId = () => 'event_' + Date.now() + '_' + Math.random().toString(36).slice(2, 11);
 
 function readStore(): Partial<Saved> | null {
@@ -70,17 +70,18 @@ function writeStore(s: Saved) {
 
 export function ClaudeTwoStepCheckout({
   plan,
+  pricing,
   switcher,
 }: {
   plan: ClaudePlan;
+  /** current price of this plan, from the server */
+  pricing: ClaudePlanPrice;
   /** plan picker, shown on step 1 */
   switcher: React.ReactNode;
 }) {
   const router = useRouter();
   const p = CLAUDE_PLANS[plan];
-  const price = p.price;
-  const priceStr = fmt(price);
-  const oldPriceStr = p.oldPrice ? fmt(p.oldPrice) : null;
+  const { price, priceStr, oldPriceStr } = pricing;
   const whatsappText = `انا اشتركت في كورس Claude (${plan === 'group' ? 'لايف جروب' : 'لايف 1 على 1'}) و رفعت صورة التحويل`;
 
   const [step, setStep] = useState<Step>(1);
@@ -157,6 +158,7 @@ export function ClaudeTwoStepCheckout({
             phone,
             email,
             plan,
+            price, // what the page shows; the server saves its own price
             website,
             ...attribution.current,
             ...extra,
@@ -174,7 +176,7 @@ export function ClaudeTwoStepCheckout({
       queue.current = next;
       return next;
     },
-    [name, phone, email, plan, website]
+    [name, phone, email, plan, price, website]
   );
 
   // Draft auto-save: only with a complete, valid phone, 1.5s after typing stops.
@@ -259,6 +261,12 @@ export function ClaudeTwoStepCheckout({
     } catch (err: any) {
       // A failed save must not block the payment; step 2 saves again on upload.
       console.error('Start save failed:', err);
+      if (err?.field === 'price') {
+        router.refresh();
+        setErrors({ form: 'السعر اتغير. راجع السعر الجديد وبعدين كمّل.' });
+        setContinuing(false);
+        return;
+      }
       if (err?.field === 'phone' || err?.field === 'email' || err?.field === 'name') {
         setErrors({ [err.field]: 'راجع الخانة دي' });
         setContinuing(false);
@@ -564,6 +572,8 @@ export function ClaudeTwoStepCheckout({
                   </div>
 
                   <p className="mt-3 text-xs text-gray-500">بنستخدم رقمك عشان نتواصل معاك بخصوص حجزك بس.</p>
+
+                  {errors.form && <p role="alert" className="mt-3 text-sm text-red-500">{errors.form}</p>}
 
                   <button
                     type="submit"

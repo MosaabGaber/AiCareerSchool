@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { ClaudeCheckoutClient } from '../../src/components/claude-course/ClaudeCheckoutClient';
+import { getClaudePricing } from '../../src/data/claudeCoursePricing';
 import { getClaudeGroupSeatsLeft } from '../../src/lib/claudeSeats';
 
 export const metadata: Metadata = {
@@ -17,5 +18,11 @@ export default async function ClaudeCourseCheckout({
 }) {
   const { plan } = await searchParams;
   const seatsLeft = await getClaudeGroupSeatsLeft();
-  return <ClaudeCheckoutClient initialPlan={plan === 'private' ? 'private' : 'group'} groupFull={seatsLeft === 0} />;
+  return (
+    <ClaudeCheckoutClient
+      initialPlan={plan === 'private' ? 'private' : 'group'}
+      groupFull={seatsLeft === 0}
+      pricing={getClaudePricing()}
+    />
+  );
 }

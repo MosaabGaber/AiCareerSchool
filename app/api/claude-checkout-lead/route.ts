@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createClient } from '@supabase/supabase-js';
 import { CLAUDE_PLANS, type ClaudePlan } from '../../../src/data/claudeCourse';
+import { getClaudePricing } from '../../../src/data/claudeCoursePricing';
 import { EMAIL_REGEX, normalizeEgyptPhone } from '../../../src/lib/egyptPhone';
 
 // Two-step checkout on /claude-course-checkout. One row per buyer in `leads`:
@@ -23,6 +24,9 @@ const db = () =>
   );
 
 const CLAUDE_PAGES = [CLAUDE_PLANS.group.id, CLAUDE_PLANS.private.id];
+// Bookings from before the January cohort are never reused or changed. The group
+// has its own id, but 1-on-1 keeps the same id across cohorts.
+const COHORT_SINCE = '2026-12-27T00:00:00+02:00';
 const STORAGE_PREFIX = 'https://xgadpsudjrlgrvhofqkd.supabase.co/storage/v1/object/public/payment-screenshots/';
 
 function text(v: unknown, max = 255): string | null {
@@ -64,6 +68,13 @@ export async function POST(req: NextRequest) {
 
     const plan: ClaudePlan = body.plan === 'private' ? 'private' : 'group';
     const p = CLAUDE_PLANS[plan];
+    // The amount always comes from the server, never from the browser.
+    const { price } = getClaudePricing()[plan];
+    // The page was still showing another price (left open past the launch
+    // deadline): don't continue to payment, the page reloads the price first.
+    if (action === 'start' && typeof body.price === 'number' && body.price !== price) {
+      return fail(409, 'Price changed', 'price');
+    }
 
     let paymentMethod: string | null = null;
     let screenshotUrl: string | null = null;
@@ -86,6 +97,7 @@ export async function POST(req: NextRequest) {
         .eq('id', requestedId)
         .eq('phone_number', phone)
         .in('page', CLAUDE_PAGES)
+        .gte('created_at', COHORT_SINCE)
         .maybeSingle();
       row = data;
     }
@@ -95,17 +107,23 @@ export async function POST(req: NextRequest) {
         .select('id,status')
         .eq('phone_number', phone)
         .in('page', CLAUDE_PAGES)
+        .gte('created_at', COHORT_SINCE)
         .is('screenshot_url', null)
         .order('id', { ascending: false })
         .limit(1);
       row = data?.[0] ?? null;
     }
 
+    // Already paid: keep the saved price and details as they are.
+    if (action !== 'pay' && (row?.status === 'pending' || row?.status === 'confirmed')) {
+      return NextResponse.json({ ok: true, id: row.id });
+    }
+
     const fields: Record<string, unknown> = {
       phone_number: phone,
       page: p.id,
       plan,
-      amount: p.price,
+      amount: price,
       updated_at: new Date().toISOString(),
     };
     if (name) fields.name = name;
@@ -132,10 +150,10 @@ export async function POST(req: NextRequest) {
     const update: Record<string, unknown> = { ...fields };
     const status = row.status;
     if (action === 'draft') {
-      // never downgrade a started/pending row
-      if (status !== 'started' && status !== 'pending') update.status = 'draft';
+      // never downgrade a started row
+      if (status !== 'started') update.status = 'draft';
     } else if (action === 'start') {
-      if (status !== 'started' && status !== 'pending') {
+      if (status !== 'started') {
         update.status = 'started';
         update.notify_label = 'بدأ الحجز';
       }

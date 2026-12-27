@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { CLAUDE_COURSE } from './claudeCourse';
 import { onePersonMarketingTeam } from './guides/onePersonMarketingTeam';
 import { geoAudit } from './guides/geoAudit';
 import { youtubeAgent } from './guides/youtubeAgent';
@@ -664,7 +665,7 @@ const LEAD_MAGNET_CONFIGS: LeadMagnetConfig[] = [
       before: 'في ',
       bold: 'كورس Claude من الصفر للاحتراف',
       after: ' من AI Career School، هتتعلم تعدّل فيديوهات بـ Claude، وتعمل مواقع وأبلكيشنز، وتصمم، وتعمل إعلانات، كله من غير ما تكتب كود.',
-      lines: ['📅 لايف أونلاين — الجروب بيبدأ 20 ديسمبر'],
+      lines: [`📅 لايف أونلاين — الجروب بيبدأ ${CLAUDE_COURSE.startDateAr}`],
       linkLine: '🔗 aicareerschool.com/claude-course',
     },
     ctaButtonLabel: 'احجز مكانك',

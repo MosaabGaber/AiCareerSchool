@@ -1,4 +1,5 @@
 import type { ArticleGuide } from '../leadMagnets';
+import { CLAUDE_COURSE } from '../claudeCourse';
 
 /**
  * /guides/youtube-agent
@@ -175,7 +176,7 @@ export const youtubeAgent: ArticleGuide = {
       heading: '🎓 عايز تتعلم Claude صح وتعمل بيه أكتر من كده؟',
       lines: [
         'في **كورس Claude من الصفر للاحتراف** من AI Career School، هتتعلم بالعربي تسطب وتستخدم Skills زي دي، وتعمل مواقع وأبلكيشنز، وتعدّل فيديوهات، وتصمم، وتعمل إعلانات، كله بـ Claude ومن غير ما تكتب كود.',
-        '📅 لايف أونلاين — الجروب بيبدأ 20 ديسمبر',
+        `📅 لايف أونلاين — الجروب بيبدأ ${CLAUDE_COURSE.startDateAr}`,
       ],
       linkLine: '🔗 **aicareerschool.com/claude-course**',
       href: '/claude-course',

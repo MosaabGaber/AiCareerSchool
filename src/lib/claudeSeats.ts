@@ -1,9 +1,10 @@
 // Server-only: how many seats are left in the Claude course live group.
 //
-// The `leads` table has no status/course columns. The course id lives in
-// `leads.page`, and a booking counts once the buyer uploaded the payment
-// screenshot (pending until we confirm it by hand). Rows that only filled the
-// form and never paid are not counted.
+// The `leads` table has no course column. The course id lives in
+// `leads.page`, which is different for each cohort, so only the current group is
+// counted. A booking counts once the buyer uploaded the payment screenshot
+// (status pending, or confirmed if we set it by hand). Rows that only filled the
+// form and never paid (draft / started) are not counted.
 //
 // The result is cached for 60 seconds (ISR), so the count is never more than a
 // minute old and Supabase is hit at most once a minute per route.
@@ -21,7 +22,7 @@ export async function getClaudeGroupSeatsLeft(): Promise<number | null> {
     const url =
       `${SUPABASE_URL}/rest/v1/leads?select=id` +
       `&page=eq.${CLAUDE_PLANS.group.id}` +
-      `&screenshot_url=not.is.null`;
+      `&status=in.(pending,confirmed)`;
     const res = await fetch(url, {
       method: 'HEAD',
       headers: {

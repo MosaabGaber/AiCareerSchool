@@ -11,11 +11,14 @@ import {
   CLAUDE_FAQ,
   CLAUDE_PLANS,
   claudeCheckoutHref,
+  setClaudeTrackingPricing,
   trackClaudeInitiateCheckout,
   trackClaudeViewContent,
   trackClaudeVslView,
   type ClaudePlan,
 } from '../../data/claudeCourse';
+import type { ClaudePricing } from '../../data/claudeCoursePricing';
+import { useClaudePriceRefresh } from './useClaudePriceRefresh';
 
 // ---------------------------------------------------------------- data ----
 
@@ -163,9 +166,13 @@ function seatsLine(seatsLeft: number | null) {
 
 // --------------------------------------------------------------- page ----
 
-export function ClaudeCoursePageClient({ seatsLeft }: { seatsLeft: number | null }) {
+export function ClaudeCoursePageClient({ seatsLeft, pricing }: { seatsLeft: number | null; pricing: ClaudePricing }) {
+  useClaudePriceRefresh(pricing);
   const groupFull = seatsLeft === 0;
   const viewTracked = useRef(false);
+
+  // before ViewContent, so every event carries the price on the page
+  useEffect(() => setClaudeTrackingPricing(pricing), [pricing]);
 
   useEffect(() => {
     if (viewTracked.current) return;
@@ -194,9 +201,9 @@ export function ClaudeCoursePageClient({ seatsLeft }: { seatsLeft: number | null
         <Modules />
         <Build />
         <Audience />
-        <Pricing seatsLeft={seatsLeft} />
+        <Pricing seatsLeft={seatsLeft} pricing={pricing} />
         <Faq />
-        <FinalCta groupFull={groupFull} />
+        <FinalCta groupFull={groupFull} pricing={pricing} />
 
         <p className="mx-auto max-w-3xl px-5 pb-10 text-center text-xs leading-relaxed text-[#8A8780]">
           AI Career School مش تابعة لـ Anthropic. Claude علامة تجارية لـ Anthropic.
@@ -206,7 +213,7 @@ export function ClaudeCoursePageClient({ seatsLeft }: { seatsLeft: number | null
           <Footer />
         </div>
 
-        <MobileBar groupFull={groupFull} />
+        <MobileBar groupFull={groupFull} pricing={pricing} />
       </main>
     </MotionConfig>
   );
@@ -229,7 +236,7 @@ function Hero({ groupFull }: { groupFull: boolean }) {
           className="text-center"
         >
           <span className="inline-flex items-center gap-2 rounded-full border border-[#F3D3C5] bg-white/80 px-4 py-1.5 text-sm font-bold text-[#1F1E1D] shadow-sm">
-            🔴 لايف أونلاين — يبدأ {C.startDateAr}
+            🔴 لايف أونلاين — يبدأ {C.startDayAr} {C.startDateAr}
           </span>
 
           <h1 className="mt-6 text-[2.6rem] font-extrabold leading-[1.2] text-[#1F1E1D] sm:text-5xl lg:text-[3.6rem] lg:leading-[1.15]">
@@ -468,10 +475,14 @@ function CheckList({ items }: { items: string[] }) {
   );
 }
 
-function Pricing({ seatsLeft }: { seatsLeft: number | null }) {
+function LaunchLine({ text }: { text: string | null }) {
+  return text ? <p className="mt-2 text-sm font-bold text-[#C2603F]">{text}</p> : null;
+}
+
+function Pricing({ seatsLeft, pricing }: { seatsLeft: number | null; pricing: ClaudePricing }) {
   const full = seatsLeft === 0;
-  const g = CLAUDE_PLANS.group;
-  const p = CLAUDE_PLANS.private;
+  const g = { ...CLAUDE_PLANS.group, ...pricing.group };
+  const p = { ...CLAUDE_PLANS.private, ...pricing.private };
 
   return (
     <section id="pricing" className="scroll-mt-28 bg-white/50 px-5 py-20 md:px-8 md:py-28">
@@ -493,11 +504,14 @@ function Pricing({ seatsLeft }: { seatsLeft: number | null }) {
             )}
             <h3 className="text-2xl font-extrabold text-[#1F1E1D]">{g.label}</h3>
             <div className="mt-4 flex flex-wrap items-baseline gap-x-3 gap-y-1">
-              <span className="text-lg font-bold text-[#A8A49C] line-through decoration-[#D97757]/70">{g.oldPriceStr} جنيه</span>
+              {g.oldPriceStr && (
+                <span className="text-lg font-bold text-[#A8A49C] line-through decoration-[#D97757]/70">{g.oldPriceStr} جنيه</span>
+              )}
               <span className="text-4xl font-extrabold text-[#1F1E1D] md:text-[2.75rem]">
                 {g.priceStr} <span className="text-xl font-bold text-[#5E5D59]">جنيه</span>
               </span>
             </div>
+            <LaunchLine text={g.launchLine} />
             <div className="mt-4 space-y-2 text-[15px] font-semibold text-[#1F1E1D]">
               <p>📅 يبدأ {C.startDateAr}</p>
               <p className="flex items-center gap-2">
@@ -523,11 +537,15 @@ function Pricing({ seatsLeft }: { seatsLeft: number | null }) {
             }`}
           >
             <h3 className="text-2xl font-extrabold text-[#1F1E1D]">{p.label}</h3>
-            <div className="mt-4 flex items-baseline gap-3">
+            <div className="mt-4 flex flex-wrap items-baseline gap-x-3 gap-y-1">
+              {p.oldPriceStr && (
+                <span className="text-lg font-bold text-[#A8A49C] line-through decoration-[#D97757]/70">{p.oldPriceStr} جنيه</span>
+              )}
               <span className="text-4xl font-extrabold text-[#1F1E1D] md:text-[2.75rem]">
                 {p.priceStr} <span className="text-xl font-bold text-[#5E5D59]">جنيه</span>
               </span>
             </div>
+            <LaunchLine text={p.launchLine} />
             <p className="mt-4 text-[15px] font-semibold leading-relaxed text-[#1F1E1D]">
               👤 سيشنات خاصة ليك لوحدك، في المواعيد اللي تناسبك
             </p>
@@ -603,7 +621,7 @@ function Faq() {
 
 // -------------------------------------------------------- final CTA ----
 
-function FinalCta({ groupFull }: { groupFull: boolean }) {
+function FinalCta({ groupFull, pricing }: { groupFull: boolean; pricing: ClaudePricing }) {
   return (
     <section className="px-5 pb-16 md:px-8 md:pb-24">
       <Reveal className="relative mx-auto max-w-5xl overflow-hidden rounded-[28px] bg-[#1F1E1D] px-6 py-16 text-center md:px-12 md:py-20">
@@ -618,21 +636,21 @@ function FinalCta({ groupFull }: { groupFull: boolean }) {
           {groupFull ? (
             <>
               <BookButton plan="private" groupFull={groupFull} className="mt-10 px-9 py-4 text-lg">
-                احجز 1 على 1 بـ {CLAUDE_PLANS.private.priceStr} جنيه
+                احجز 1 على 1 بـ {pricing.private.priceStr} جنيه
               </BookButton>
               <p className="mt-5 text-sm text-[#BDB8AE]">جروب {C.startDateAr} اكتمل</p>
             </>
           ) : (
             <>
               <BookButton plan="group" groupFull={groupFull} className="mt-10 px-9 py-4 text-lg">
-                احجز مكانك بـ {CLAUDE_PLANS.group.priceStr} جنيه
+                احجز مكانك بـ {pricing.group.priceStr} جنيه
               </BookButton>
               <p className="mt-5 text-sm">
                 <Link
                   href={claudeCheckoutHref('private')}
                   className="text-[#BDB8AE] underline decoration-[#D97757]/60 underline-offset-4 transition-colors hover:text-white"
                 >
-                  أو احجز 1 على 1 بـ {CLAUDE_PLANS.private.priceStr} جنيه
+                  أو احجز 1 على 1 بـ {pricing.private.priceStr} جنيه
                 </Link>
               </p>
             </>
@@ -645,17 +663,22 @@ function FinalCta({ groupFull }: { groupFull: boolean }) {
 
 // -------------------------------------------------------- mobile bar ----
 
-function MobileBar({ groupFull }: { groupFull: boolean }) {
+function MobileBar({ groupFull, pricing }: { groupFull: boolean; pricing: ClaudePricing }) {
+  const strike = 'text-[#A8A49C] line-through decoration-[#D97757]/70';
   const plan: ClaudePlan = groupFull ? 'private' : 'group';
   return (
     <div className="fixed inset-x-0 bottom-0 z-40 border-t border-[#E8E1D6] bg-[#FBF9F5]/95 px-4 py-3 shadow-[0_-8px_24px_-12px_rgba(94,70,50,0.25)] md:hidden">
       <div className="flex items-center justify-between gap-3">
         <div className="text-[15px] font-extrabold leading-tight text-[#1F1E1D]">
           {groupFull ? (
-            <>{CLAUDE_PLANS.private.priceStr} جنيه · 1 على 1</>
+            <>
+              {pricing.private.oldPriceStr && <span className={strike}>{pricing.private.oldPriceStr}</span>}{' '}
+              {pricing.private.priceStr} جنيه · 1 على 1
+            </>
           ) : (
             <>
-              {CLAUDE_PLANS.group.priceStr} جنيه <span className="text-[#A8A49C]">·</span>{' '}
+              {pricing.group.oldPriceStr && <span className={strike}>{pricing.group.oldPriceStr}</span>}{' '}
+              {pricing.group.priceStr} جنيه <span className="text-[#A8A49C]">·</span>{' '}
               <span className="font-bold text-[#5E5D59]">يبدأ {C.startDateAr}</span>
             </>
           )}

@@ -3,11 +3,24 @@
 // One checkout, two plans, two steps (details → payment). This adds the plan
 // switcher; ClaudeTwoStepCheckout does the rest.
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { ClaudeTwoStepCheckout } from './ClaudeTwoStepCheckout';
-import { CLAUDE_COURSE as C, CLAUDE_PLANS, type ClaudePlan } from '../../data/claudeCourse';
+import { useClaudePriceRefresh } from './useClaudePriceRefresh';
+import { CLAUDE_COURSE as C, CLAUDE_PLANS, setClaudeTrackingPricing, type ClaudePlan } from '../../data/claudeCourse';
+import type { ClaudePricing } from '../../data/claudeCoursePricing';
 
-export function ClaudeCheckoutClient({ initialPlan, groupFull }: { initialPlan: ClaudePlan; groupFull: boolean }) {
+export function ClaudeCheckoutClient({
+  initialPlan,
+  groupFull,
+  pricing,
+}: {
+  initialPlan: ClaudePlan;
+  groupFull: boolean;
+  /** current prices, from the server */
+  pricing: ClaudePricing;
+}) {
+  useClaudePriceRefresh(pricing);
+  useEffect(() => setClaudeTrackingPricing(pricing), [pricing]);
   const [plan, setPlan] = useState<ClaudePlan>(groupFull ? 'private' : initialPlan);
 
   const choose = (next: ClaudePlan) => {
@@ -18,7 +31,7 @@ export function ClaudeCheckoutClient({ initialPlan, groupFull }: { initialPlan: 
   };
 
   const option = (key: ClaudePlan) => {
-    const o = CLAUDE_PLANS[key];
+    const o = { ...CLAUDE_PLANS[key], ...pricing[key] };
     const on = plan === key;
     const disabled = key === 'group' && groupFull;
     return (
@@ -60,5 +73,5 @@ export function ClaudeCheckoutClient({ initialPlan, groupFull }: { initialPlan: 
     </div>
   );
 
-  return <ClaudeTwoStepCheckout plan={plan} switcher={switcher} />;
+  return <ClaudeTwoStepCheckout plan={plan} pricing={pricing[plan]} switcher={switcher} />;
 }
